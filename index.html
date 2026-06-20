@@ -1,0 +1,2415 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Alex Fabian — Diseñador Gráfico · Portafolio Editorial</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=Manrope:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700;800&family=Instrument+Serif:ital@0;1&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet"/>
+<style>
+  /* ============================================================
+     ALEX FABIAN — EDITORIAL PORTFOLIO  (v2 · modern typography)
+     Type system:
+       Display / Headings  → 'Sora'         (700–800, tight)
+       UI / Subtitles      → 'Manrope'      (500–600)
+       Body / Paragraphs   → 'Inter'        (400–500, 1.65 line-height)
+       Italic accents      → 'Instrument Serif' italic
+       Metadata / labels   → 'Space Mono'
+     Palette: Carbón #0e0e0e · Marfil #f3ecdd · Burdeos #7a1d1d · Dorado #c9a96a
+     ============================================================ */
+  /* Modern font stack tokens (referenced via var() and ad-hoc overrides) */
+  *,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+  :root{
+    --ink:#0e0e0e;
+    --ink-2:#1a1a1a;
+    --ink-3:#262626;
+    --paper:#f3ecdd;
+    --paper-dim:#d9d2c4;
+    --paper-mute:#8a8478;
+    --rule:rgba(243,236,221,.14);
+    --rule-strong:rgba(243,236,221,.32);
+    --wine:#7a1d1d;
+    --wine-bright:#a32626;
+    --gold:#c9a96a;
+    /* ----- Typography tokens ----- */
+    --font-display:'Sora','Plus Jakarta Sans','Manrope','Inter',-apple-system,BlinkMacSystemFont,sans-serif;
+    --font-ui:'Manrope','Inter','Sora',-apple-system,BlinkMacSystemFont,sans-serif;
+    --font-body:'Inter','Manrope','DM Sans',-apple-system,BlinkMacSystemFont,sans-serif;
+    --font-italic:'Instrument Serif',Georgia,serif;
+    --font-mono:'Space Mono','JetBrains Mono',ui-monospace,monospace;
+  }
+  html{scroll-behavior:smooth;background:var(--ink);}
+  body{
+    font-family:var(--font-body);
+    background:var(--ink);
+    color:var(--paper);
+    overflow-x:hidden;
+    -webkit-font-smoothing:antialiased;
+    -moz-osx-font-smoothing:grayscale;
+    text-rendering:optimizeLegibility;
+    line-height:1.65;
+    font-weight:400;
+    font-feature-settings:'ss01','cv11','kern';
+  }
+
+  /* ============================================================
+     GLOBAL TYPOGRAPHY OVERRIDE (v2)
+     Replaces editorial display serif with a modern, premium sans.
+     Cascade is intentional: this block comes AFTER :root and
+     BEFORE all component rules — each component still keeps its
+     size/weight, only the font-family family is rebased.
+     ============================================================ */
+  h1,h2,h3,h4,h5,h6{
+    font-family:var(--font-display);
+    font-weight:700;
+    letter-spacing:-.022em;
+    line-height:1.08;
+    color:var(--paper);
+  }
+  p,li,a,span,small,blockquote,figcaption,label,input,textarea,button{
+    font-family:inherit;
+  }
+  /* Force modern fonts on every component that historically used Bodoni Moda */
+  .serif,
+  .mast-logo,
+  .hero-title,.hero-num,.hero-h,
+  .sec-header h2,.sec-num,
+  .cat-meta h3,.cat-meta .tag-line,
+  .piece .pcap .ptitle,.piece .pcap .pcat,
+  .poster .pname .t,.poster .pname .c,.poster .pnum,
+  .pillar h3,
+  .tool-row .tname,
+  .closing-grid .lead,
+  .ctrow .cval,
+  .foot-inner .fl,
+  #video-lightbox-caption .vl-title{
+    font-family:var(--font-display) !important;
+    letter-spacing:-.018em;
+  }
+  /* Body / paragraph contexts → Inter */
+  p,.lead-para,.sec-header .h-sub,.pillar p,.closing-grid p,
+  .cat-meta p,.piece .pcap .pdesc{
+    font-family:var(--font-body) !important;
+    font-weight:400;
+    line-height:1.7;
+    letter-spacing:.005em;
+    color:var(--paper-dim);
+  }
+  /* Italic accents keep Instrument Serif for editorial character */
+  em,.italic-serif,
+  h1 em,h2 em,h3 em,h4 em,
+  .poster .pname .t em,.cat-meta h3 em,.pillar h3 em,
+  .closing-grid .lead em,.tc em{
+    font-family:var(--font-italic) !important;
+    font-style:italic;
+    font-weight:400;
+    letter-spacing:0;
+  }
+  /* Numbers / mono labels stay monospaced */
+  .mono,.eyebrow,
+  .hero-meta-top .left,.hero-meta-top .right,
+  .sec-header .left .label,
+  .cat-meta .tag,
+  .tech-item .num,.tool-row .ix,.tc,
+  .ctrow .clbl,.ctrow .carr,
+  .foot-inner .fc,.foot-inner .fr,
+  .poster .pname .c{
+    font-family:var(--font-mono) !important;
+  }
+  /* Logo punch — keep heavy display weight */
+  .mast-logo{font-weight:800;letter-spacing:-.025em;}
+  /* Section titles — modern jumbo display */
+  .sec-header h2,.hero-title,.hero-h{
+    font-weight:700;
+    letter-spacing:-.028em;
+    line-height:1.04;
+  }
+  .sec-header h2 em,.hero-title em,.hero-h em{
+    letter-spacing:-.01em;
+  }
+  /* Improve readability on dark over media */
+  .poster .pname .t,.poster .pnum{
+    text-shadow:0 2px 14px rgba(0,0,0,.65),0 0 1px rgba(0,0,0,.4);
+  }
+  .poster .pname .c{
+    letter-spacing:.18em;
+    font-weight:400;
+    color:var(--paper);
+    opacity:.85;
+  }
+  /* Subtitles / supporting copy */
+  .sec-num,.tag-line,.tname{
+    font-family:var(--font-ui) !important;
+    font-weight:500;
+  }
+  /* Responsive type tightening */
+  @media(max-width:700px){
+    .sec-header h2,.hero-title{letter-spacing:-.024em;}
+    p,.lead-para{font-size:.96rem;line-height:1.65;}
+  }
+  /* End typography override
+     ============================================================ */
+  ::-webkit-scrollbar{width:6px;}
+  ::-webkit-scrollbar-track{background:var(--ink);}
+  ::-webkit-scrollbar-thumb{background:var(--ink-3);}
+  ::-webkit-scrollbar-thumb:hover{background:var(--paper-mute);}
+  ::selection{background:var(--wine);color:var(--paper);}
+
+  /* ----- Type primitives ----- */
+  .serif{font-family:'Bodoni Moda',serif;font-weight:400;letter-spacing:-.01em;}
+  .italic-serif{font-family:'Instrument Serif',serif;font-style:italic;font-weight:400;}
+  .mono{font-family:'Space Mono',monospace;letter-spacing:.04em;}
+  .eyebrow{
+    font-family:'Space Mono',monospace;
+    font-size:.7rem;
+    text-transform:uppercase;
+    letter-spacing:.28em;
+    color:var(--paper-mute);
+  }
+  a{color:inherit;text-decoration:none;}
+
+  /* ----- Layout ----- */
+  .wrap{max-width:1320px;margin:0 auto;padding:0 36px;}
+  @media(max-width:700px){.wrap{padding:0 22px;}}
+  .rule{height:1px;background:var(--rule);margin:0;border:0;}
+
+  /* ============================================================
+     NAV — minimal editorial masthead
+     ============================================================ */
+  nav.masthead{
+    position:fixed;top:0;left:0;right:0;z-index:100;
+    padding:22px 36px;
+    display:flex;align-items:center;justify-content:space-between;
+    transition:background .35s ease, padding .35s ease, border-color .35s ease;
+    border-bottom:1px solid transparent;
+  }
+  nav.masthead.scrolled{
+    background:rgba(14,14,14,.86);
+    backdrop-filter:saturate(140%) blur(14px);
+    -webkit-backdrop-filter:saturate(140%) blur(14px);
+    padding:14px 36px;
+    border-bottom-color:var(--rule);
+  }
+  .mast-logo{
+    font-family:'Bodoni Moda',serif;
+    font-weight:800;
+    font-size:1.2rem;
+    letter-spacing:-.01em;
+    color:var(--paper);
+    display:flex;align-items:baseline;gap:8px;
+  }
+  .mast-logo small{
+    font-family:'Space Mono',monospace;
+    font-size:.62rem;
+    letter-spacing:.2em;
+    color:var(--paper-mute);
+    text-transform:uppercase;
+  }
+  .mast-links{
+    display:flex;gap:30px;list-style:none;
+  }
+  .mast-links a{
+    font-family:'Space Mono',monospace;
+    font-size:.72rem;
+    letter-spacing:.18em;
+    text-transform:uppercase;
+    color:var(--paper-dim);
+    position:relative;
+    transition:color .3s;
+  }
+  .mast-links a::after{
+    content:'';position:absolute;left:0;right:0;bottom:-6px;
+    height:1px;background:var(--paper);
+    transform:scaleX(0);transform-origin:left;
+    transition:transform .4s cubic-bezier(.2,.8,.2,1);
+  }
+  .mast-links a:hover{color:var(--paper);}
+  .mast-links a:hover::after{transform:scaleX(1);}
+  @media(max-width:900px){
+    .mast-links{display:none;}
+    nav.masthead{padding:18px 22px;}
+  }
+  @media(max-width:700px){
+    nav.masthead.scrolled{padding:12px 22px;}
+  }
+
+  /* ============================================================
+     HERO — Editorial magazine cover
+     Monumental serif typography with editorial split
+     ============================================================ */
+  #hero{
+    min-height:100vh;
+    padding:140px 0 60px;
+    position:relative;
+    display:flex;align-items:center;
+    overflow:hidden;
+  }
+  .hero-grid{
+    display:grid;
+    grid-template-columns:1.4fr 1fr;
+    gap:50px;
+    width:100%;
+    align-items:center;
+  }
+  .hero-meta-top{
+    display:flex;justify-content:space-between;align-items:baseline;
+    margin-bottom:28px;
+    padding-bottom:18px;
+    border-bottom:1px solid var(--rule);
+  }
+  .hero-meta-top .left{font-family:'Space Mono',monospace;font-size:.72rem;letter-spacing:.24em;text-transform:uppercase;color:var(--paper-mute);}
+  .hero-meta-top .right{font-family:'Space Mono',monospace;font-size:.72rem;letter-spacing:.24em;text-transform:uppercase;color:var(--paper-mute);}
+  .hero-display{
+    font-family:'Bodoni Moda',serif;
+    line-height:.88;
+    letter-spacing:-.035em;
+    color:var(--paper);
+  }
+  .hero-display .l1{
+    display:block;
+    font-weight:800;
+    font-size:clamp(4rem,11vw,11rem);
+  }
+  .hero-display .l2{
+    display:block;
+    font-family:'Instrument Serif',serif;
+    font-style:italic;
+    font-weight:400;
+    font-size:clamp(4rem,11vw,11rem);
+    color:var(--paper);
+    margin-left:clamp(20px,4vw,80px);
+    margin-top:-6px;
+    position:relative;
+  }
+  .hero-display .l2::before{
+    content:'—';
+    position:absolute;
+    left:-1.1em;top:.05em;
+    font-style:normal;
+    color:var(--wine-bright);
+    font-weight:400;
+  }
+  .hero-tagline{
+    margin-top:36px;
+    display:grid;
+    grid-template-columns:auto 1fr;
+    gap:30px;
+    align-items:start;
+    padding-top:24px;
+    border-top:1px solid var(--rule);
+  }
+  .hero-tagline .role{
+    font-family:'Space Mono',monospace;
+    font-size:.72rem;
+    letter-spacing:.22em;
+    text-transform:uppercase;
+    color:var(--paper-dim);
+    line-height:1.6;
+    white-space:nowrap;
+  }
+  .hero-tagline .desc{
+    font-family:'Bodoni Moda',serif;
+    font-weight:400;
+    font-size:clamp(1.05rem,1.45vw,1.35rem);
+    line-height:1.4;
+    color:var(--paper);
+    max-width:520px;
+  }
+  .hero-tagline .desc em{
+    font-family:'Instrument Serif',serif;
+    font-style:italic;
+    color:var(--gold);
+  }
+  .hero-bottom{
+    margin-top:42px;
+    display:flex;align-items:center;gap:34px;flex-wrap:wrap;
+  }
+  .hero-link{
+    font-family:'Space Mono',monospace;
+    font-size:.78rem;
+    text-transform:uppercase;letter-spacing:.18em;
+    color:var(--paper);
+    padding-bottom:6px;
+    border-bottom:1px solid var(--paper);
+    transition:color .3s,border-color .3s,padding .3s;
+    display:inline-flex;align-items:center;gap:10px;
+  }
+  .hero-link:hover{color:var(--gold);border-color:var(--gold);padding-right:6px;}
+  .hero-link .arr{transition:transform .4s cubic-bezier(.2,.8,.2,1);display:inline-block;}
+  .hero-link:hover .arr{transform:translateX(6px);}
+  .hero-wa{
+    font-family:'Space Mono',monospace;
+    font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;
+    color:var(--paper-mute);
+    display:inline-flex;align-items:center;gap:9px;
+    transition:color .3s;
+  }
+  .hero-wa:hover{color:#25D366;}
+
+  /* Hero portrait — editorial photo frame */
+  .hero-portrait{
+    position:relative;
+    display:flex;flex-direction:column;align-items:stretch;
+  }
+  .hero-portrait .frame{
+    position:relative;
+    width:100%;
+    aspect-ratio:3 / 4;
+    overflow:hidden;
+    background:var(--ink-2);
+  }
+  .hero-portrait .frame img{
+    width:100%;height:100%;object-fit:cover;object-position:top;
+    filter:grayscale(.1) contrast(1.02);
+    transform:scale(1.01);
+  }
+  .hero-portrait .frame::after{
+    content:'';
+    position:absolute;inset:0;
+    box-shadow:inset 0 0 0 1px var(--rule-strong);
+    pointer-events:none;
+  }
+  .hero-portrait .credit{
+    display:flex;justify-content:space-between;align-items:baseline;
+    padding-top:14px;
+    margin-top:6px;
+    border-top:1px solid var(--rule);
+    font-family:'Space Mono',monospace;
+    font-size:.68rem;
+    letter-spacing:.2em;
+    text-transform:uppercase;
+    color:var(--paper-mute);
+  }
+  .hero-portrait .credit em{
+    font-family:'Instrument Serif',serif;
+    font-style:italic;
+    text-transform:none;
+    letter-spacing:0;
+    font-size:1.05rem;
+    color:var(--paper);
+  }
+
+  @media(max-width:1000px){
+    .hero-grid{grid-template-columns:1fr;gap:40px;}
+    .hero-portrait{max-width:380px;}
+  }
+  @media(max-width:700px){
+    #hero{padding:120px 0 40px;}
+    .hero-tagline{grid-template-columns:1fr;gap:14px;}
+    .hero-display .l2{margin-left:0;}
+    .hero-display .l2::before{display:none;}
+  }
+
+  /* ============================================================
+     SECTION SCAFFOLD
+     ============================================================ */
+  section{padding:120px 0;position:relative;}
+  .sec-num{
+    font-family:'Bodoni Moda',serif;
+    font-weight:400;
+    font-size:.85rem;
+    color:var(--paper-mute);
+    letter-spacing:.18em;
+    font-feature-settings:"lnum";
+  }
+  .sec-header{
+    display:grid;
+    grid-template-columns:140px 1fr;
+    gap:40px;
+    align-items:start;
+    margin-bottom:80px;
+    padding-bottom:30px;
+    border-bottom:1px solid var(--rule);
+  }
+  .sec-header .left{display:flex;flex-direction:column;gap:6px;}
+  .sec-header .left .label{font-family:'Space Mono',monospace;font-size:.7rem;letter-spacing:.24em;text-transform:uppercase;color:var(--paper-mute);}
+  .sec-header h2{
+    font-family:'Bodoni Moda',serif;
+    font-weight:800;
+    font-size:clamp(2.2rem,5vw,4.5rem);
+    line-height:.96;
+    letter-spacing:-.025em;
+    color:var(--paper);
+  }
+  .sec-header h2 em{
+    font-family:'Instrument Serif',serif;
+    font-style:italic;
+    font-weight:400;
+    color:var(--wine-bright);
+  }
+  @media(max-width:700px){
+    .sec-header{grid-template-columns:1fr;gap:14px;margin-bottom:50px;}
+  }
+
+  /* ============================================================
+     ABOUT — Editorial asymmetric columns
+     ============================================================ */
+  #about{padding-top:140px;}
+  .about-layout{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:80px;
+    align-items:start;
+  }
+  .about-quote-block{
+    position:relative;
+    padding-top:30px;
+  }
+  .about-quote-block::before{
+    content:'“';
+    font-family:'Bodoni Moda',serif;
+    font-weight:800;
+    font-size:14rem;
+    line-height:.6;
+    color:var(--wine);
+    position:absolute;top:-20px;left:-20px;
+    pointer-events:none;
+    opacity:.85;
+  }
+  .about-quote{
+    position:relative;
+    font-family:'Instrument Serif',serif;
+    font-style:italic;
+    font-weight:400;
+    font-size:clamp(1.6rem,2.4vw,2.4rem);
+    line-height:1.18;
+    color:var(--paper);
+    margin-bottom:50px;
+    z-index:1;
+  }
+  .about-quote::after{
+    content:'';display:block;
+    width:60px;height:1px;background:var(--paper-dim);
+    margin-top:30px;
+  }
+  .about-signature{
+    font-family:'Space Mono',monospace;
+    font-size:.7rem;letter-spacing:.24em;text-transform:uppercase;
+    color:var(--paper-mute);
+  }
+  .values-line{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:18px;
+    margin-top:60px;
+    padding-top:30px;
+    border-top:1px solid var(--rule);
+  }
+  .value{
+    display:flex;flex-direction:column;gap:8px;
+  }
+  .value .vnum{
+    font-family:'Bodoni Moda',serif;font-weight:700;
+    font-size:.78rem;color:var(--wine-bright);letter-spacing:.1em;
+  }
+  .value h4{
+    font-family:'Bodoni Moda',serif;font-weight:500;
+    font-size:1.05rem;color:var(--paper);letter-spacing:-.01em;
+  }
+  .value p{
+    font-size:.78rem;color:var(--paper-mute);line-height:1.5;
+  }
+  .about-text{
+    column-count:1;
+    font-family:'Bodoni Moda',serif;
+    font-size:1.05rem;
+    line-height:1.65;
+    color:var(--paper-dim);
+  }
+  .about-text p{margin-bottom:20px;}
+  .about-text p strong{color:var(--paper);font-weight:600;}
+  .about-text p:first-child::first-letter{
+    font-family:'Bodoni Moda',serif;
+    font-weight:800;
+    font-size:4.6rem;
+    line-height:.8;
+    float:left;
+    margin:6px 12px 0 0;
+    color:var(--wine-bright);
+  }
+  @media(max-width:900px){
+    .about-layout{grid-template-columns:1fr;gap:50px;}
+    .values-line{grid-template-columns:repeat(2,1fr);gap:24px;}
+  }
+  @media(max-width:500px){
+    .values-line{grid-template-columns:1fr;}
+    .about-quote-block::before{font-size:9rem;top:-10px;left:-5px;}
+  }
+
+  /* ============================================================
+     EDUCATION — Editorial vertical timeline
+     ============================================================ */
+  .timeline{
+    position:relative;
+    margin-top:20px;
+  }
+  .tl-item{
+    display:grid;
+    grid-template-columns:200px 1fr;
+    gap:60px;
+    padding:50px 0;
+    border-bottom:1px solid var(--rule);
+    align-items:start;
+    transition:background .4s;
+  }
+  .tl-item:first-child{border-top:1px solid var(--rule);}
+  .tl-item:hover{background:linear-gradient(90deg,rgba(122,29,29,.05),transparent);}
+  .tl-year{
+    font-family:'Bodoni Moda',serif;
+    font-weight:400;
+    font-size:clamp(2rem,3.4vw,3.2rem);
+    color:var(--wine-bright);
+    line-height:1;
+    letter-spacing:-.02em;
+  }
+  .tl-year small{
+    display:block;
+    font-family:'Space Mono',monospace;
+    font-size:.66rem;letter-spacing:.22em;
+    color:var(--paper-mute);
+    text-transform:uppercase;
+    margin-top:12px;
+  }
+  .tl-body h3{
+    font-family:'Bodoni Moda',serif;
+    font-weight:600;
+    font-size:clamp(1.3rem,2vw,1.85rem);
+    line-height:1.15;
+    color:var(--paper);
+    letter-spacing:-.015em;
+    margin-bottom:8px;
+  }
+  .tl-body .school{
+    font-family:'Instrument Serif',serif;
+    font-style:italic;
+    font-size:1.1rem;
+    color:var(--gold);
+    margin-bottom:14px;
+  }
+  .tl-body p{
+    font-size:.92rem;
+    line-height:1.65;
+    color:var(--paper-dim);
+    max-width:600px;
+  }
+  .tl-body .tag{
+    display:inline-block;
+    margin-top:14px;
+    font-family:'Space Mono',monospace;
+    font-size:.65rem;letter-spacing:.22em;
+    text-transform:uppercase;
+    color:var(--paper-mute);
+    padding-top:10px;
+    border-top:1px solid var(--rule);
+  }
+  @media(max-width:700px){
+    .tl-item{grid-template-columns:1fr;gap:14px;padding:34px 0;}
+  }
+
+  /* ============================================================
+     SKILLS — Typographic list (no bars)
+     ============================================================ */
+  .skills-layout{
+    display:grid;
+    grid-template-columns:1.2fr 1fr;
+    gap:80px;
+    align-items:start;
+  }
+  .skills-col h3{
+    font-family:'Space Mono',monospace;
+    font-size:.7rem;letter-spacing:.24em;
+    text-transform:uppercase;
+    color:var(--paper-mute);
+    margin-bottom:28px;
+    padding-bottom:14px;
+    border-bottom:1px solid var(--rule);
+  }
+  /* Tech skills — large editorial list */
+  .tech-list{display:flex;flex-direction:column;}
+  .tech-item{
+    display:grid;
+    grid-template-columns:40px 1fr auto;
+    gap:20px;
+    align-items:baseline;
+    padding:22px 0;
+    border-bottom:1px solid var(--rule);
+    cursor:default;
+    transition:padding .35s, color .35s;
+  }
+  .tech-item:hover{padding-left:14px;}
+  .tech-item:hover .tech-name{color:var(--wine-bright);}
+  .tech-item .num{font-family:'Space Mono',monospace;font-size:.7rem;color:var(--paper-mute);letter-spacing:.1em;}
+  .tech-name{
+    font-family:'Bodoni Moda',serif;
+    font-weight:500;
+    font-size:clamp(1.4rem,2.6vw,2.2rem);
+    line-height:1;
+    color:var(--paper);
+    letter-spacing:-.015em;
+    transition:color .35s;
+  }
+  .tech-pct{
+    font-family:'Instrument Serif',serif;
+    font-style:italic;
+    font-size:clamp(1.4rem,2vw,1.85rem);
+    color:var(--gold);
+  }
+
+  /* Soft skills — numbered editorial list */
+  .soft-list{display:flex;flex-direction:column;gap:0;}
+  .soft-item{
+    display:grid;
+    grid-template-columns:36px 1fr;
+    gap:18px;
+    padding:18px 0;
+    border-bottom:1px solid var(--rule);
+    align-items:baseline;
+  }
+  .soft-item .snum{
+    font-family:'Bodoni Moda',serif;font-weight:500;
+    font-size:.95rem;color:var(--wine-bright);
+  }
+  .soft-item h4{
+    font-family:'Bodoni Moda',serif;font-weight:500;
+    font-size:1.15rem;color:var(--paper);
+    letter-spacing:-.01em;
+    margin-bottom:3px;
+  }
+  .soft-item p{
+    font-size:.82rem;color:var(--paper-mute);line-height:1.5;
+  }
+  .skill-icons-row{
+    display:flex;gap:14px;flex-wrap:wrap;margin-top:30px;
+    padding-top:20px;border-top:1px solid var(--rule);
+  }
+  .skill-icons-row img{
+    width:48px;height:48px;border-radius:0;object-fit:cover;
+    border:1px solid var(--rule-strong);
+    filter:grayscale(.4);
+    transition:filter .35s,transform .35s;
+  }
+  .skill-icons-row img:hover{filter:grayscale(0);transform:translateY(-3px);}
+
+  /* Marquee tipográfico */
+  .marquee{
+    overflow:hidden;
+    border-top:1px solid var(--rule);
+    border-bottom:1px solid var(--rule);
+    padding:30px 0;
+    margin-top:80px;
+    white-space:nowrap;
+  }
+  .marquee-track{
+    display:inline-flex;
+    animation:scroll-left 40s linear infinite;
+    will-change:transform;
+  }
+  .marquee-track span{
+    font-family:'Bodoni Moda',serif;
+    font-weight:500;
+    font-size:clamp(2.4rem,5vw,4.5rem);
+    color:var(--paper);
+    padding:0 30px;
+    letter-spacing:-.02em;
+    line-height:1;
+  }
+  .marquee-track span em{
+    font-family:'Instrument Serif',serif;font-style:italic;color:var(--wine-bright);font-weight:400;
+  }
+  .marquee-track .dot{
+    display:inline-block;
+    width:8px;height:8px;border-radius:50%;
+    background:var(--gold);
+    margin:0 14px;
+    transform:translateY(-12px);
+  }
+  @keyframes scroll-left{
+    from{transform:translateX(0);}
+    to{transform:translateX(-50%);}
+  }
+
+  @media(max-width:900px){
+    .skills-layout{grid-template-columns:1fr;gap:60px;}
+  }
+
+  /* ============================================================
+     PORTFOLIO — chapter-based editorial bento
+     ============================================================ */
+  .cat-nav{
+    display:flex;flex-wrap:wrap;gap:30px;
+    padding:30px 0;
+    margin-bottom:80px;
+    border-top:1px solid var(--rule);
+    border-bottom:1px solid var(--rule);
+  }
+  .cat-nav a{
+    font-family:'Space Mono',monospace;
+    font-size:.72rem;letter-spacing:.22em;
+    text-transform:uppercase;
+    color:var(--paper-mute);
+    transition:color .3s;
+    position:relative;
+  }
+  .cat-nav a::before{
+    content:attr(data-num);
+    color:var(--wine-bright);
+    margin-right:8px;
+  }
+  .cat-nav a:hover{color:var(--paper);}
+
+  .cat-block{
+    margin-bottom:140px;
+    scroll-margin-top:100px;
+  }
+  .cat-block:last-child{margin-bottom:60px;}
+  .cat-head{
+    display:grid;
+    grid-template-columns:auto 1fr;
+    gap:40px;
+    align-items:end;
+    margin-bottom:60px;
+    padding-bottom:24px;
+    border-bottom:1px solid var(--rule);
+  }
+  .cat-chapter{
+    font-family:'Bodoni Moda',serif;
+    font-weight:800;
+    font-size:clamp(4rem,8vw,7rem);
+    line-height:.8;
+    color:var(--wine);
+    letter-spacing:-.04em;
+  }
+  .cat-meta{display:flex;flex-direction:column;gap:8px;text-align:left;}
+  .cat-meta .tag{font-family:'Space Mono',monospace;font-size:.7rem;letter-spacing:.24em;text-transform:uppercase;color:var(--paper-mute);}
+  .cat-meta h3{
+    font-family:'Bodoni Moda',serif;
+    font-weight:700;
+    font-size:clamp(1.6rem,3vw,2.6rem);
+    line-height:1;
+    color:var(--paper);
+    letter-spacing:-.02em;
+  }
+  .cat-meta h3 em{font-family:'Instrument Serif',serif;font-style:italic;font-weight:400;color:var(--gold);}
+  .cat-meta p{
+    font-family:'Bodoni Moda',serif;
+    font-size:1rem;color:var(--paper-dim);
+    line-height:1.5;max-width:640px;
+    margin-top:6px;
+  }
+
+  /* ============================================================
+     PORTFOLIO — Masonry/Bento Grid v2 (responsive, aspect-aware)
+     Tarjetas que se adaptan automáticamente a la proporción
+     real del medio (1:1, 9:16, 16:9, etc) tipo Behance/Pinterest.
+     ============================================================ */
+  .bento{
+    column-count:4;
+    column-gap:20px;
+    /* fallback for any browser without columns */
+  }
+  @media(max-width:1400px){ .bento{column-count:3;} }
+  @media(max-width:1000px){ .bento{column-count:2; column-gap:16px;} }
+  @media(max-width:600px){  .bento{column-count:1; column-gap:14px;} }
+
+  .piece{
+    /* break-inside is what makes masonry work with CSS columns */
+    break-inside:avoid;
+    -webkit-column-break-inside:avoid;
+    page-break-inside:avoid;
+    display:inline-block;          /* required for column flow */
+    width:100%;
+    margin:0 0 20px;
+    position:relative;
+    overflow:hidden;
+    background:var(--ink-2);
+    cursor:pointer;
+    border-radius:14px;
+    box-shadow:0 6px 22px rgba(0,0,0,.18), 0 2px 6px rgba(0,0,0,.10);
+    transition:transform .55s cubic-bezier(.2,.8,.2,1),
+               box-shadow .45s cubic-bezier(.2,.8,.2,1);
+  }
+  @media(max-width:1000px){ .piece{margin-bottom:16px;} }
+  @media(max-width:600px){  .piece{margin-bottom:14px;} }
+
+  .piece:hover{
+    transform:translateY(-4px);
+    box-shadow:0 18px 40px rgba(0,0,0,.32), 0 6px 14px rgba(0,0,0,.18);
+  }
+
+  .piece .ph{
+    position:relative;
+    width:100%;
+    overflow:hidden;
+    background:var(--ink-2);
+    /* aspect-ratio se aplica vía clases .land / .sq / .port / .tall / .wide */
+  }
+  .piece .ph img,
+  .piece .ph video{
+    width:100%;
+    height:100%;
+    display:block;
+    object-fit:cover;              /* default for photographic content */
+    transition:transform 1s cubic-bezier(.2,.8,.2,1), filter .5s;
+    filter:saturate(.95);
+  }
+  /* Variante para piezas donde la composición es lo importante
+     (e.g. tableros de diseño, mockups con texto) — no se recorta nada */
+  .piece .ph-contain{
+    background:#0e0e0e;            /* fondo neutro para los bordes */
+    aspect-ratio:auto;             /* el alto lo decide la imagen */
+  }
+  .piece .ph-contain img{
+    object-fit:contain;
+    height:auto;                   /* la imagen impone su altura natural */
+  }
+  .piece:hover .ph img,
+  .piece:hover .ph video{
+    transform:scale(1.045);
+    filter:saturate(1.05);
+  }
+
+  .piece .caption{
+    padding:14px 16px 16px;
+    display:flex;flex-direction:column;gap:4px;
+  }
+  .piece .ctitle{
+    font-family:'Bodoni Moda',serif;font-weight:600;
+    font-size:1rem;color:var(--paper);
+    letter-spacing:-.01em;line-height:1.2;
+    transition:color .35s;
+  }
+  .piece:hover .ctitle{color:var(--gold);}
+  .piece .cdesc{font-size:.78rem;color:var(--paper-mute);line-height:1.45;}
+  .piece .cidx{
+    position:absolute;top:14px;left:14px;
+    font-family:'Space Mono',monospace;
+    font-size:.62rem;letter-spacing:.18em;
+    color:var(--paper);
+    background:rgba(14,14,14,.75);
+    padding:5px 10px;
+    z-index:2;
+    border-radius:4px;
+    backdrop-filter:blur(6px);
+    border:1px solid rgba(243,236,221,.15);
+  }
+
+  /* Aspect-driven sizing — cada tarjeta respeta la proporción real del medio */
+  .piece.land .ph{aspect-ratio:16/10;}
+  .piece.sq   .ph{aspect-ratio:1/1;}
+  .piece.port .ph{aspect-ratio:3/4;}
+  .piece.tall .ph{aspect-ratio:2/3;}
+  .piece.wide .ph{aspect-ratio:21/9;}
+
+  /* Tarjeta especial Habítame.com — imagen completa, sin recortes */
+  .piece.habitame-card{
+    /* sin aspect-ratio fijo: la imagen decide su altura */
+  }
+  .piece.habitame-card .ph{aspect-ratio:auto;}
+
+  /* ========== Legacy span classes — ahora son hints suaves ==========
+     Las clases s-12, s-8, s-7, s-6, s-5, s-4, s-3 ya no controlan el
+     ancho (lo hace el sistema de columnas), pero las dejamos definidas
+     para no romper el HTML existente. */
+  .piece.s-12,.piece.s-8,.piece.s-7,.piece.s-6,
+  .piece.s-5, .piece.s-4,.piece.s-3{ /* no-op intentional */ }
+
+  /* Accesibilidad: respetar prefers-reduced-motion */
+  @media (prefers-reduced-motion: reduce){
+    .piece,.piece .ph img,.piece .ph video{transition:none !important;}
+    .piece:hover{transform:none;}
+    .piece:hover .ph img,.piece:hover .ph video{transform:none;}
+  }
+
+
+  /* ============================================================
+     MOTION & VIDEO — Dynamic Portfolio Grid (v2)
+     Behance / Awwwards-style adaptive layout.
+
+     Strategy:
+       • CSS Grid with auto-fit + dense packing (no row stretching).
+       • Each .poster spans 1–2 cols depending on detected orientation
+         (data-orient = landscape | portrait | square | cinema).
+       • Aspect-ratio is preserved on .pmedia → NO cropping. Videos
+         show in full via object-fit:contain inside a letterboxed shell.
+       • Heights become naturally variable, mimicking masonry.
+     ============================================================ */
+  #motion{background:#080808;padding-block:clamp(60px,8vw,120px);}
+  .motion-strip{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    grid-auto-flow:dense;
+    gap:clamp(18px,2vw,28px);
+    align-items:start;            /* prevents tracks from stretching */
+  }
+  .poster{
+    position:relative;
+    overflow:hidden;
+    background:#0b0b0b;
+    cursor:pointer;
+    isolation:isolate;
+    border-radius:6px;
+    transition:transform .55s cubic-bezier(.2,.8,.2,1),box-shadow .55s ease;
+    box-shadow:0 4px 18px -8px rgba(0,0,0,.6);
+    display:flex;flex-direction:column;
+  }
+  .poster:hover{transform:translateY(-3px);box-shadow:0 18px 40px -16px rgba(0,0,0,.85);}
+  .poster .pmedia{
+    position:relative;width:100%;overflow:hidden;
+    background:#000;
+    /* aspect-ratio is set per orientation below, NOT cropped */
+  }
+  .poster .pmedia video,
+  .poster .pmedia img{
+    width:100%;height:100%;display:block;
+    object-fit:cover;             /* fills the EXACT aspect-ratio shell */
+    transition:transform 1s cubic-bezier(.2,.8,.2,1),filter .5s;
+    filter:saturate(.92) contrast(1.02);
+  }
+  .poster:hover .pmedia video,
+  .poster:hover .pmedia img{transform:scale(1.04);filter:saturate(1.1) contrast(1.05);}
+  .poster .pmedia::after{
+    content:'';position:absolute;inset:0;
+    background:linear-gradient(180deg,rgba(0,0,0,0) 45%,rgba(0,0,0,.65) 100%);
+    pointer-events:none;
+  }
+  .poster .pnum{
+    position:absolute;top:16px;left:18px;z-index:3;
+    font-weight:800;
+    font-size:1.7rem;line-height:1;color:var(--paper);
+    letter-spacing:-.04em;
+    text-shadow:0 2px 12px rgba(0,0,0,.55);
+    opacity:.92;
+  }
+  .poster .pname{
+    position:absolute;left:18px;right:18px;bottom:16px;z-index:3;
+    display:flex;flex-direction:column;gap:6px;
+    pointer-events:none;
+  }
+  .poster .pname .t{
+    font-weight:700;
+    font-size:clamp(1rem,1.25vw,1.3rem);color:var(--paper);
+    letter-spacing:-.02em;line-height:1.15;
+    text-shadow:0 2px 16px rgba(0,0,0,.7),0 0 1px rgba(0,0,0,.5);
+  }
+  .poster .pname .c{
+    font-size:.62rem;
+    letter-spacing:.22em;text-transform:uppercase;
+    color:var(--paper);opacity:.78;
+    text-shadow:0 2px 8px rgba(0,0,0,.8);
+  }
+  .play-mark{
+    position:absolute;top:50%;left:50%;
+    width:68px;height:68px;border-radius:50%;
+    background:rgba(243,236,221,.1);
+    border:1px solid rgba(243,236,221,.55);
+    backdrop-filter:blur(10px);
+    -webkit-backdrop-filter:blur(10px);
+    display:flex;align-items:center;justify-content:center;
+    color:var(--paper);
+    transform:translate(-50%,-50%) scale(.6);
+    opacity:0;
+    transition:transform .5s cubic-bezier(.2,.8,.2,1),opacity .35s;
+    z-index:4;
+    pointer-events:none;
+  }
+  .play-mark svg{margin-left:4px;}
+  .poster:hover .play-mark{opacity:1;transform:translate(-50%,-50%) scale(1);}
+  .poster .pcaption{
+    padding:14px 4px 4px;
+    display:flex;flex-direction:column;gap:4px;
+  }
+
+  /* ---------- Orientation-aware aspect ratios ----------
+     These run on (a) static class .p-cinema/.p-portrait/.p-landscape/.p-square
+     AND (b) the runtime data-orient attribute set by JS after
+     loadedmetadata. CSS aspect-ratio keeps the card height correct
+     so thumbnails are NEVER cropped beyond their natural ratio. */
+  .poster.p-landscape .pmedia,
+  .poster[data-orient="landscape"] .pmedia{aspect-ratio:16/9;}
+  .poster.p-cinema    .pmedia,
+  .poster[data-orient="cinema"]    .pmedia{aspect-ratio:21/9;}
+  .poster.p-square    .pmedia,
+  .poster[data-orient="square"]    .pmedia{aspect-ratio:1/1;}
+  .poster.p-portrait  .pmedia,
+  .poster[data-orient="portrait"]  .pmedia{aspect-ratio:9/16;}
+  /* custom ratios fall back to whatever the video itself reports */
+  .poster[data-orient="custom"] .pmedia{aspect-ratio:auto;}
+
+  /* ---------- Column spans by orientation ----------
+     Landscape & cinema  → wide (2 cols)
+     Portrait            → narrow (1 col)
+     Square              → medium (1 col)
+     This gives Behance-style alternation. */
+  @media(min-width:760px){
+    .poster.p-landscape,
+    .poster[data-orient="landscape"],
+    .poster.p-cinema,
+    .poster[data-orient="cinema"]{grid-column:span 2;}
+    .poster.p-portrait,
+    .poster[data-orient="portrait"]{grid-column:span 1;}
+    .poster.p-square,
+    .poster[data-orient="square"]{grid-column:span 1;}
+  }
+
+  /* Backwards-compat: legacy span classes still influence layout on wide screens
+     but ONLY as a hint — orientation rules above take precedence. */
+  @media(min-width:1100px){
+    .poster.p-8.p-cinema,.poster.p-8[data-orient="cinema"]{grid-column:span 3;}
+    .poster.p-7.p-landscape,.poster.p-7[data-orient="landscape"]{grid-column:span 2;}
+  }
+
+  /* Loading state — subtle pulse before metadata resolves */
+  .poster:not([data-orient]) .pmedia{
+    background:linear-gradient(110deg,#0d0d0d 8%,#161616 18%,#0d0d0d 33%);
+    background-size:200% 100%;
+    animation:posterShimmer 1.6s linear infinite;
+  }
+  @keyframes posterShimmer{
+    0%{background-position:200% 0;}
+    100%{background-position:-200% 0;}
+  }
+
+  /* ---------- Responsive ---------- */
+  @media(max-width:900px){
+    .motion-strip{grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;}
+    .poster.p-cinema,.poster[data-orient="cinema"],
+    .poster.p-landscape,.poster[data-orient="landscape"]{grid-column:span 2;}
+  }
+  @media(max-width:640px){
+    .motion-strip{grid-template-columns:1fr 1fr;gap:12px;}
+    .poster.p-cinema,.poster[data-orient="cinema"],
+    .poster.p-landscape,.poster[data-orient="landscape"]{grid-column:span 2;}
+    .poster.p-portrait,.poster[data-orient="portrait"],
+    .poster.p-square,.poster[data-orient="square"]{grid-column:span 1;}
+    .poster .pname .t{font-size:.95rem;}
+    .poster .pnum{font-size:1.3rem;top:12px;left:14px;}
+    .poster .pname{left:14px;right:14px;bottom:12px;}
+  }
+  @media(max-width:420px){
+    .motion-strip{grid-template-columns:1fr;}
+    .poster.p-cinema,.poster[data-orient="cinema"],
+    .poster.p-landscape,.poster[data-orient="landscape"],
+    .poster.p-portrait,.poster[data-orient="portrait"],
+    .poster.p-square,.poster[data-orient="square"]{grid-column:span 1;}
+  }
+
+  /* ============================================================
+     PHILOSOPHY — asymmetric three pillars
+     ============================================================ */
+  #philosophy{padding:140px 0;}
+  .philo-grid{
+    display:grid;
+    grid-template-columns:1.4fr 1fr 1fr;
+    gap:60px;
+    align-items:start;
+  }
+  .pillar{
+    display:flex;flex-direction:column;gap:18px;
+    position:relative;
+  }
+  .pillar .pnum{
+    font-family:'Bodoni Moda',serif;
+    font-weight:800;
+    line-height:.9;
+    color:var(--wine);
+    letter-spacing:-.04em;
+  }
+  .pillar.big .pnum{font-size:clamp(6rem,12vw,10rem);}
+  .pillar.med .pnum{font-size:clamp(4rem,7vw,5.5rem);color:var(--wine-bright);}
+  .pillar.sml .pnum{font-size:clamp(3rem,5vw,4rem);color:var(--gold);}
+  .pillar h3{
+    font-family:'Bodoni Moda',serif;
+    font-weight:600;
+    letter-spacing:-.015em;
+    color:var(--paper);
+    line-height:1.05;
+  }
+  .pillar.big h3{font-size:clamp(2rem,3.3vw,2.8rem);}
+  .pillar.med h3{font-size:clamp(1.4rem,2.2vw,1.8rem);}
+  .pillar.sml h3{font-size:clamp(1.2rem,1.8vw,1.45rem);}
+  .pillar h3 em{font-family:'Instrument Serif',serif;font-style:italic;font-weight:400;color:var(--gold);}
+  .pillar p{
+    font-family:'Bodoni Moda',serif;
+    font-size:1rem;
+    line-height:1.6;
+    color:var(--paper-dim);
+  }
+  .pillar.big{padding-top:0;}
+  .pillar.med{padding-top:40px;}
+  .pillar.sml{padding-top:80px;}
+  @media(max-width:900px){
+    .philo-grid{grid-template-columns:1fr;gap:50px;}
+    .pillar.big,.pillar.med,.pillar.sml{padding-top:0;}
+  }
+
+  /* ============================================================
+     TOOLS — typographic list
+     ============================================================ */
+  #tools{background:#080808;}
+  .tools-list{
+    display:flex;flex-direction:column;
+    margin-top:20px;
+  }
+  .tool-row{
+    display:grid;
+    grid-template-columns:60px 1fr 120px 100px;
+    gap:30px;
+    padding:30px 0;
+    border-bottom:1px solid var(--rule);
+    align-items:baseline;
+    cursor:default;
+    transition:padding .4s, color .4s;
+  }
+  .tool-row:hover{padding-left:18px;background:linear-gradient(90deg,rgba(122,29,29,.06),transparent);}
+  .tool-row:hover .tn{color:var(--gold);}
+  .tool-row .ix{font-family:'Space Mono',monospace;font-size:.7rem;color:var(--paper-mute);letter-spacing:.1em;}
+  .tn{
+    font-family:'Bodoni Moda',serif;font-weight:500;
+    font-size:clamp(1.5rem,2.8vw,2.4rem);
+    color:var(--paper);letter-spacing:-.02em;line-height:1;
+    transition:color .4s;
+  }
+  .tc{font-family:'Space Mono',monospace;font-size:.7rem;color:var(--paper-mute);letter-spacing:.16em;text-transform:uppercase;}
+  .tp{
+    font-family:'Instrument Serif',serif;font-style:italic;
+    font-size:clamp(1.4rem,2vw,1.8rem);
+    color:var(--wine-bright);text-align:right;
+  }
+  @media(max-width:700px){
+    .tool-row{grid-template-columns:36px 1fr auto;gap:14px;}
+    .tool-row .tc{display:none;}
+  }
+
+  /* ============================================================
+     CONTACT — editorial closing spread
+     ============================================================ */
+  #contact{
+    padding:160px 0 100px;
+    background:linear-gradient(180deg,#080808 0%,var(--ink) 100%);
+  }
+  .closing{
+    display:grid;
+    grid-template-columns:1fr;
+    gap:50px;
+  }
+  .closing-eyebrow{
+    display:flex;justify-content:space-between;align-items:baseline;
+    padding-bottom:20px;border-bottom:1px solid var(--rule);
+    font-family:'Space Mono',monospace;font-size:.7rem;
+    letter-spacing:.24em;text-transform:uppercase;color:var(--paper-mute);
+  }
+  .closing-title{
+    font-family:'Bodoni Moda',serif;
+    font-weight:800;
+    font-size:clamp(3.6rem,12vw,11rem);
+    line-height:.88;
+    letter-spacing:-.045em;
+    color:var(--paper);
+  }
+  .closing-title em{
+    font-family:'Instrument Serif',serif;
+    font-style:italic;font-weight:400;
+    color:var(--wine-bright);
+    display:block;
+    margin-left:clamp(20px,5vw,80px);
+    margin-top:-6px;
+  }
+  .closing-grid{
+    display:grid;
+    grid-template-columns:1.3fr 1fr;
+    gap:60px;
+    padding-top:40px;
+    border-top:1px solid var(--rule);
+    align-items:start;
+  }
+  .closing-grid .lead{
+    font-family:'Bodoni Moda',serif;
+    font-size:clamp(1.15rem,1.6vw,1.4rem);
+    line-height:1.4;
+    color:var(--paper-dim);
+  }
+  .closing-grid .lead em{font-family:'Instrument Serif',serif;font-style:italic;color:var(--gold);}
+  .contact-rows{display:flex;flex-direction:column;}
+  .ctrow{
+    display:grid;
+    grid-template-columns:130px 1fr auto;
+    gap:24px;
+    padding:18px 0;
+    border-bottom:1px solid var(--rule);
+    align-items:baseline;
+    color:var(--paper);
+    transition:padding .35s, color .35s;
+  }
+  .ctrow:first-child{border-top:1px solid var(--rule);}
+  .ctrow:hover{padding-left:14px;}
+  .ctrow:hover .cval{color:var(--gold);}
+  .ctrow .clbl{font-family:'Space Mono',monospace;font-size:.68rem;letter-spacing:.22em;text-transform:uppercase;color:var(--paper-mute);}
+  .ctrow .cval{font-family:'Bodoni Moda',serif;font-size:1.1rem;color:var(--paper);transition:color .35s;}
+  .ctrow .carr{font-family:'Space Mono',monospace;font-size:1rem;color:var(--paper-mute);transition:transform .4s, color .35s;}
+  .ctrow:hover .carr{transform:translateX(6px);color:var(--gold);}
+  @media(max-width:900px){
+    .closing-grid{grid-template-columns:1fr;gap:40px;}
+    .closing-title em{margin-left:0;}
+  }
+  @media(max-width:600px){
+    .ctrow{grid-template-columns:90px 1fr auto;gap:14px;}
+  }
+
+  /* ============================================================
+     FOOTER
+     ============================================================ */
+  footer{
+    padding:34px 0;
+    border-top:1px solid var(--rule);
+    background:var(--ink);
+  }
+  .foot-inner{
+    display:grid;
+    grid-template-columns:auto 1fr auto;
+    gap:30px;align-items:baseline;
+  }
+  .foot-inner .fl{font-family:'Bodoni Moda',serif;font-weight:800;font-size:1rem;letter-spacing:-.01em;color:var(--paper);}
+  .foot-inner .fc{font-family:'Space Mono',monospace;font-size:.66rem;letter-spacing:.22em;text-transform:uppercase;color:var(--paper-mute);text-align:center;}
+  .foot-inner .fr{font-family:'Space Mono',monospace;font-size:.66rem;letter-spacing:.22em;text-transform:uppercase;color:var(--paper-mute);}
+  @media(max-width:700px){
+    .foot-inner{grid-template-columns:1fr;gap:10px;text-align:left;}
+    .foot-inner .fc,.foot-inner .fr{text-align:left;}
+  }
+
+  /* ============================================================
+     IMAGE LIGHTBOX
+     ============================================================ */
+  #lightbox-overlay{
+    position:fixed;inset:0;
+    background:rgba(8,8,8,.96);
+    z-index:999;
+    display:flex;align-items:center;justify-content:center;
+    opacity:0;pointer-events:none;
+    transition:opacity .4s ease;
+  }
+  #lightbox-overlay.active{opacity:1;pointer-events:auto;}
+  #lightbox-img{
+    max-width:90vw;max-height:86vh;
+    transform:scale(.96);
+    transition:transform .4s cubic-bezier(.2,.8,.2,1);
+    border:1px solid rgba(243,236,221,.18);
+  }
+  #lightbox-overlay.active #lightbox-img{transform:scale(1);}
+  #lightbox-close,#lightbox-prev,#lightbox-next{
+    position:absolute;
+    background:transparent;border:1px solid rgba(243,236,221,.3);
+    color:var(--paper);cursor:pointer;
+    width:46px;height:46px;
+    display:flex;align-items:center;justify-content:center;
+    font-family:'Space Mono',monospace;font-size:1rem;
+    transition:all .25s;
+  }
+  #lightbox-close:hover,#lightbox-prev:hover,#lightbox-next:hover{
+    background:var(--paper);color:var(--ink);
+  }
+  #lightbox-close{top:24px;right:24px;}
+  #lightbox-prev{top:50%;left:24px;transform:translateY(-50%);}
+  #lightbox-next{top:50%;right:24px;transform:translateY(-50%);}
+  body.lightbox-open{overflow:hidden;}
+  @media(max-width:600px){
+    #lightbox-prev,#lightbox-next{display:none;}
+  }
+
+  /* ============================================================
+     VIDEO LIGHTBOX
+     ============================================================ */
+  #video-lightbox{
+    position:fixed;inset:0;z-index:1100;
+    background:rgba(8,8,8,.97);
+    display:flex;align-items:center;justify-content:center;
+    opacity:0;pointer-events:none;
+    transition:opacity .4s ease;
+    padding:24px;
+  }
+  #video-lightbox.active{opacity:1;pointer-events:auto;}
+  #video-lightbox-inner{
+    position:relative;
+    width:min(94vw,1180px);max-height:88vh;
+    background:#000;
+    border:1px solid rgba(243,236,221,.18);
+    transform:scale(.94);
+    transition:transform .4s cubic-bezier(.2,.8,.2,1);
+    overflow:hidden;
+  }
+  #video-lightbox.active #video-lightbox-inner{transform:scale(1);}
+  #video-lightbox-video{
+    width:100%;max-height:78vh;display:block;background:#000;
+  }
+  #video-lightbox-caption{
+    padding:22px 28px;
+    background:#0a0a0a;
+    border-top:1px solid rgba(243,236,221,.1);
+    display:flex;justify-content:space-between;align-items:baseline;gap:30px;flex-wrap:wrap;
+  }
+  #video-lightbox-caption .vl-title{
+    font-family:'Bodoni Moda',serif;font-weight:600;
+    font-size:1.25rem;color:var(--paper);letter-spacing:-.01em;
+  }
+  #video-lightbox-caption .vl-cat{
+    font-family:'Space Mono',monospace;font-size:.7rem;
+    letter-spacing:.22em;text-transform:uppercase;color:var(--paper-mute);
+  }
+  #video-lightbox-close,#video-lightbox-prev,#video-lightbox-next{
+    position:absolute;
+    background:transparent;border:1px solid rgba(243,236,221,.3);
+    color:var(--paper);cursor:pointer;
+    width:46px;height:46px;
+    display:flex;align-items:center;justify-content:center;
+    font-family:'Space Mono',monospace;font-size:1rem;
+    transition:all .25s;
+    z-index:5;
+  }
+  #video-lightbox-close{top:14px;right:14px;background:rgba(8,8,8,.65);}
+  #video-lightbox-close:hover,
+  #video-lightbox-prev:hover,
+  #video-lightbox-next:hover{background:var(--paper);color:var(--ink);}
+  #video-lightbox-prev{top:50%;left:-66px;transform:translateY(-50%);}
+  #video-lightbox-next{top:50%;right:-66px;transform:translateY(-50%);}
+  @media(max-width:1300px){
+    #video-lightbox-prev{left:18px;background:rgba(8,8,8,.65);}
+    #video-lightbox-next{right:18px;background:rgba(8,8,8,.65);}
+  }
+  @media(max-width:600px){
+    #video-lightbox-prev,#video-lightbox-next{display:none;}
+  }
+
+  /* ============================================================
+     SCROLL REVEAL
+     ============================================================ */
+  .reveal{opacity:0;transform:translateY(28px);transition:opacity 1s cubic-bezier(.2,.8,.2,1),transform 1s cubic-bezier(.2,.8,.2,1);}
+  .reveal.visible{opacity:1;transform:translateY(0);}
+
+  /* Hide rule on mobile sections separator if needed */
+</style>
+</head>
+<body>
+
+<!-- ============================================================
+     NAV
+============================================================ -->
+<nav class="masthead" id="masthead">
+  <a href="#hero" class="mast-logo">AF<small>· Est. 2016</small></a>
+  <ul class="mast-links">
+    <li><a href="#about">Acerca</a></li>
+    <li><a href="#education">Estudios</a></li>
+    <li><a href="#skills">Habilidades</a></li>
+    <li><a href="#portfolio">Portafolio</a></li>
+    <li><a href="#motion">Motion</a></li>
+    <li><a href="#philosophy">Filosofía</a></li>
+    <li><a href="#contact">Contacto</a></li>
+  </ul>
+</nav>
+
+<!-- ============================================================
+     HERO — Editorial cover
+============================================================ -->
+<section id="hero">
+  <div class="wrap">
+    <div class="hero-meta-top">
+      <span class="left">Portafolio · Volumen 01 · MMXXV</span>
+      <span class="right">Diseño Gráfico · Dirección de Arte</span>
+    </div>
+    <div class="hero-grid">
+      <div>
+        <h1 class="hero-display">
+          <span class="l1">Alex</span>
+          <span class="l2">Fabian</span>
+        </h1>
+        <div class="hero-tagline">
+          <div class="role">Diseñador Gráfico<br/>Creativo Visual<br/>República Dominicana</div>
+          <p class="desc">Transformo ideas complejas en mensajes visuales <em>claros y atractivos</em> que conectan marcas con su público, generan impacto real y construyen identidades sólidas.</p>
+        </div>
+        <div class="hero-bottom">
+          <a class="hero-link" href="#portfolio">Ver trabajos seleccionados <span class="arr">→</span></a>
+          <a class="hero-link" href="https://mail.google.com/mail/?view=cm&to=alexfolivo1@gmail.com" target="_blank">Escribir <span class="arr">→</span></a>
+          <a class="hero-wa" href="https://wa.me/18495801953" target="_blank">
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true"><path d="M13.601 2.326A7.854 7.854 0 0 0 7.994 0C3.627 0 .068 3.558.064 7.926c0 1.399.366 2.76 1.06 3.973L0 16l4.204-1.102a7.934 7.934 0 0 0 3.79.965h.004c4.368 0 7.926-3.558 7.93-7.93A7.898 7.898 0 0 0 13.6 2.326zM7.994 14.521a6.573 6.573 0 0 1-3.356-.92l-.24-.144-2.494.654.666-2.433-.156-.251a6.56 6.56 0 0 1-1.007-3.505c0-3.626 2.957-6.584 6.591-6.584a6.56 6.56 0 0 1 4.66 1.931 6.557 6.557 0 0 1 1.928 4.66c-.004 3.639-2.961 6.592-6.592 6.592zm3.615-4.934c-.197-.099-1.17-.578-1.353-.646-.182-.065-.315-.099-.445.099-.133.197-.513.646-.627.775-.114.133-.232.148-.43.05-.197-.1-.836-.308-1.592-.985-.59-.525-.985-1.175-1.103-1.372-.114-.198-.011-.304.088-.403.087-.088.197-.232.296-.346.1-.114.133-.198.198-.33.065-.134.034-.248-.015-.347-.05-.099-.445-1.076-.612-1.47-.16-.389-.323-.335-.445-.34-.114-.007-.247-.007-.38-.007a.729.729 0 0 0-.529.247c-.182.198-.691.677-.691 1.654 0 .977.71 1.916.81 2.049.098.133 1.394 2.132 3.383 2.992.47.205.84.326 1.129.418.475.152.904.129 1.246.08.38-.058 1.171-.48 1.338-.943.164-.464.164-.86.114-.943-.049-.084-.182-.133-.38-.232z"/></svg>
+            849 · 580 · 1953
+          </a>
+        </div>
+      </div>
+      <div class="hero-portrait">
+        <div class="frame">
+          <img alt="Alex Fabian - Diseñador Gráfico" src="assets/img-jpg-001.jpg"/>
+        </div>
+        <div class="credit">
+          <span>Retrato · Estudio</span>
+          <em>A.F.</em>
+          <span>N° 01</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     ABOUT
+============================================================ -->
+<section id="about">
+  <div class="wrap">
+    <div class="sec-header reveal">
+      <div class="left">
+        <span class="label">§ 01</span>
+        <span class="sec-num">Capítulo Uno</span>
+      </div>
+      <h2>Diseño que <em>comunica</em><br/>e impacta.</h2>
+    </div>
+    <div class="about-layout">
+      <div class="about-quote-block reveal">
+        <p class="about-quote">Cada diseño es una oportunidad de contar una historia poderosa que conecta marcas con personas.</p>
+        <div class="about-signature">— Alex Fabian, 2025</div>
+      </div>
+      <div class="about-text reveal">
+        <p>Como diseñador gráfico, no solo creo piezas visuales; desarrollo <strong>soluciones estratégicas</strong> que combinan creatividad y análisis para lograr una comunicación coherente y efectiva en todos los canales.</p>
+        <p>Mi objetivo es que cada diseño <strong>conecte con el público objetivo</strong>, genere impacto real y aumente el reconocimiento de la marca. Trabajo con atención al detalle y cumplimiento estricto de tiempos.</p>
+        <p>Tengo capacidad de <strong>adaptarme a distintos estilos e industrias</strong>, desde redes sociales hasta materiales corporativos, garantizando coherencia visual que distingue y posiciona.</p>
+      </div>
+    </div>
+    <div class="values-line reveal">
+      <div class="value">
+        <span class="vnum">— 01</span>
+        <h4>Estrategia</h4>
+        <p>Cada pieza tiene propósito claro.</p>
+      </div>
+      <div class="value">
+        <span class="vnum">— 02</span>
+        <h4>Creatividad</h4>
+        <p>Soluciones originales y memorables.</p>
+      </div>
+      <div class="value">
+        <span class="vnum">— 03</span>
+        <h4>Puntualidad</h4>
+        <p>Entregas en tiempo y forma.</p>
+      </div>
+      <div class="value">
+        <span class="vnum">— 04</span>
+        <h4>Detalle</h4>
+        <p>Atención al milímetro.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     EDUCATION — Timeline editorial
+============================================================ -->
+<section id="education">
+  <div class="wrap">
+    <div class="sec-header reveal">
+      <div class="left">
+        <span class="label">§ 02</span>
+        <span class="sec-num">Capítulo Dos</span>
+      </div>
+      <h2>Formación que <em>respalda</em><br/>mi proceso creativo.</h2>
+    </div>
+    <div class="timeline">
+      <div class="tl-item reveal">
+        <div class="tl-year">2012 — 2016<small>Bachillerato Técnico</small></div>
+        <div class="tl-body">
+          <h3>Bachiller Técnico en Informática</h3>
+          <p class="school">Instituto Politécnico Pilar Constanzo</p>
+          <p>Formación técnica enfocada en fundamentos informáticos, lógica de trabajo digital y base tecnológica aplicada.</p>
+          <span class="tag">Base técnica y tecnológica</span>
+        </div>
+      </div>
+      <div class="tl-item reveal">
+        <div class="tl-year">2017 — 2018<small>Certificación</small></div>
+        <div class="tl-body">
+          <h3>Certificación en Diseño Digital</h3>
+          <p class="school">IDAD · Instituto de Arte y Diseño</p>
+          <p>Especialización en lenguaje visual, composición, desarrollo de piezas digitales y construcción de soluciones gráficas orientadas a marca.</p>
+          <span class="tag">Enfoque en diseño visual</span>
+        </div>
+      </div>
+      <div class="tl-item reveal">
+        <div class="tl-year">2019 — 2020<small>Certificación</small></div>
+        <div class="tl-body">
+          <h3>Certificación en Publicidad</h3>
+          <p class="school">IDAD · Instituto de Arte y Diseño</p>
+          <p>Preparación en comunicación publicitaria, conceptualización de campañas y creación de mensajes visuales con intención comercial.</p>
+          <span class="tag">Comunicación estratégica</span>
+        </div>
+      </div>
+      <div class="tl-item reveal">
+        <div class="tl-year">2022 — Actual<small>Licenciatura</small></div>
+        <div class="tl-body">
+          <h3>Licenciatura en Diseño Gráfico</h3>
+          <p class="school">Universidad APEC (UNAPEC)</p>
+          <p>Formación universitaria en proceso, orientada al fortalecimiento conceptual, metodológico y profesional dentro del diseño gráfico contemporáneo.</p>
+          <span class="tag">Formación superior en curso</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     SKILLS — Typographic list (no progress bars)
+============================================================ -->
+<section id="skills">
+  <div class="wrap">
+    <div class="sec-header reveal">
+      <div class="left">
+        <span class="label">§ 03</span>
+        <span class="sec-num">Capítulo Tres</span>
+      </div>
+      <h2>Lo que <em>aporto</em><br/>a cada proyecto.</h2>
+    </div>
+    <div class="skills-layout">
+      <div class="skills-col reveal">
+        <h3>Dominio Técnico</h3>
+        <div class="tech-list">
+          <div class="tech-item"><span class="num">/01</span><span class="tech-name">Adobe Photoshop</span><span class="tech-pct">90</span></div>
+          <div class="tech-item"><span class="num">/02</span><span class="tech-name">Adobe Lightroom</span><span class="tech-pct">86</span></div>
+          <div class="tech-item"><span class="num">/03</span><span class="tech-name">Adobe Illustrator</span><span class="tech-pct">80</span></div>
+          <div class="tech-item"><span class="num">/04</span><span class="tech-name">Adobe Premiere</span><span class="tech-pct">80</span></div>
+          <div class="tech-item"><span class="num">/05</span><span class="tech-name">Vegas Pro</span><span class="tech-pct">76</span></div>
+          <div class="tech-item"><span class="num">/06</span><span class="tech-name">Blender 3D</span><span class="tech-pct">70</span></div>
+        </div>
+      </div>
+      <div class="skills-col reveal">
+        <h3>Gestión &amp; Liderazgo</h3>
+        <div class="soft-list">
+          <div class="soft-item"><span class="snum">01</span><div><h4>Planificación Estratégica</h4><p>Visión a largo plazo con ejecución precisa.</p></div></div>
+          <div class="soft-item"><span class="snum">02</span><div><h4>Gestión del Tiempo</h4><p>Organización y priorización de proyectos.</p></div></div>
+          <div class="soft-item"><span class="snum">03</span><div><h4>Liderazgo de Equipo</h4><p>Colaboración y dirección creativa.</p></div></div>
+          <div class="soft-item"><span class="snum">04</span><div><h4>Gestión de Presupuesto</h4><p>Planificación y control financiero.</p></div></div>
+          <div class="soft-item"><span class="snum">05</span><div><h4>Dirección de Proyectos</h4><p>Metodología ágil, entrega y calidad.</p></div></div>
+        </div>
+        <div class="skill-icons-row">
+          <img alt="skill" src="assets/img-jpg-002.jpg"/>
+          <img alt="skill" src="assets/img-jpg-003.jpg"/>
+          <img alt="skill" src="assets/img-jpg-004.jpg"/>
+          <img alt="skill" src="assets/img-jpg-005.jpg"/>
+        </div>
+      </div>
+    </div>
+    <!-- Marquee tipográfico -->
+    <div class="marquee reveal">
+      <div class="marquee-track">
+        <span>Branding</span><span class="dot"></span>
+        <span><em>Identidad</em></span><span class="dot"></span>
+        <span>Social Media</span><span class="dot"></span>
+        <span><em>Packaging</em></span><span class="dot"></span>
+        <span>Publicidad</span><span class="dot"></span>
+        <span><em>Motion</em></span><span class="dot"></span>
+        <span>Dirección de Arte</span><span class="dot"></span>
+        <span><em>3D</em></span><span class="dot"></span>
+        <!-- duplicado para loop -->
+        <span>Branding</span><span class="dot"></span>
+        <span><em>Identidad</em></span><span class="dot"></span>
+        <span>Social Media</span><span class="dot"></span>
+        <span><em>Packaging</em></span><span class="dot"></span>
+        <span>Publicidad</span><span class="dot"></span>
+        <span><em>Motion</em></span><span class="dot"></span>
+        <span>Dirección de Arte</span><span class="dot"></span>
+        <span><em>3D</em></span><span class="dot"></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     PORTFOLIO
+============================================================ -->
+<section id="portfolio">
+  <div class="wrap">
+    <div class="sec-header reveal">
+      <div class="left">
+        <span class="label">§ 04</span>
+        <span class="sec-num">Capítulo Cuatro</span>
+      </div>
+      <h2>Trabajos <em>seleccionados</em><br/>2020 — 2025.</h2>
+    </div>
+    <nav class="cat-nav reveal">
+      <a href="#cat-branding" data-num="01">Branding</a>
+      <a href="#cat-social" data-num="02">Social Media</a>
+      <a href="#cat-publi" data-num="03">Publicitario</a>
+      <a href="#cat-packaging" data-num="04">Diseños 3D</a>
+      <a href="#cat-promocionales" data-num="05">Packaging</a>
+    </nav>
+
+    <!-- ===== BRANDING ===== -->
+    <div class="cat-block" id="cat-branding">
+      <div class="cat-head reveal">
+        <span class="cat-chapter">01</span>
+        <div class="cat-meta">
+          <span class="tag">Capítulo · 01</span>
+          <h3>Branding &amp; <em>Identidad</em></h3>
+          <p>Sistemas de marca, logotipos, papelería y guías visuales para empresas que buscan diferenciarse.</p>
+        </div>
+      </div>
+      <div class="bento">
+        <figure class="piece s-8 land">
+          <span class="cidx">B/01</span>
+          <div class="ph"><img alt="Emdelinsa Corporate – Identidad corporativa y papelería" loading="lazy" src="assets/img-png-001.jpg"/></div>
+          <figcaption class="caption"><h4 class="ctitle">Emdelinsa Corporate</h4><p class="cdesc">Identidad corporativa &amp; papelería</p></figcaption>
+        </figure>
+        <figure class="piece s-4 port">
+          <span class="cidx">B/02</span>
+          <div class="ph"><img alt="Karbón y Leña · Asadero Parrillada – Sistema de identidad visual" loading="lazy" src="assets/img-jpg-006.jpg"/></div>
+          <figcaption class="caption"><h4 class="ctitle">Karbón y Leña</h4><p class="cdesc">Asadero Parrillada · sistema completo de identidad</p></figcaption>
+        </figure>
+        <figure class="piece s-7 land">
+          <span class="cidx">B/03</span>
+          <div class="ph"><img alt="Cacata Sports · Brand Manual" loading="lazy" src="assets/img-jpg-007.jpg"/></div>
+          <figcaption class="caption"><h4 class="ctitle">Cacata Sports · <em>Brand Manual</em></h4><p class="cdesc">Sistema de identidad visual deportiva</p></figcaption>
+        </figure>
+        <figure class="piece s-5 sq">
+          <span class="cidx">B/04</span>
+          <div class="ph"><img alt="Aulia Creative · Merch" loading="lazy" src="assets/img-jpg-008.jpg"/></div>
+          <figcaption class="caption"><h4 class="ctitle">Aulia Creative · Merch</h4><p class="cdesc">Mockup de aplicación de marca</p></figcaption>
+        </figure>
+        <figure class="piece s-4 port">
+          <span class="cidx">B/05</span>
+          <div class="ph"><img alt="Dra. Ada Guzmán · Branding Médico" loading="lazy" src="assets/img-jpg-009.jpg"/></div>
+          <figcaption class="caption"><h4 class="ctitle">Dra. Ada Guzmán</h4><p class="cdesc">Branding médico · hematología clínica</p></figcaption>
+        </figure>
+        <figure class="piece s-8 land">
+          <span class="cidx">B/06</span>
+          <div class="ph"><img alt="Beer Company Miami" loading="lazy" src="assets/img-jpg-010.jpg"/></div>
+          <figcaption class="caption"><h4 class="ctitle">Beer Company Miami</h4><p class="cdesc">Branding cervecero con sistema de marca</p></figcaption>
+        </figure>
+        <figure class="piece s-12 wide">
+          <span class="cidx">B/07</span>
+          <div class="ph"><img alt="Milpack · Identidad Corporativa" loading="lazy" src="assets/img-png-002.png"/></div>
+          <figcaption class="caption"><h4 class="ctitle">Milpack · <em>Identidad Corporativa</em></h4><p class="cdesc">Sistema de marca aplicado en flota, empaques, uniformes y papelería</p></figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <!-- ===== SOCIAL MEDIA ===== -->
+    <div class="cat-block" id="cat-social">
+      <div class="cat-head reveal">
+        <span class="cat-chapter">02</span>
+        <div class="cat-meta">
+          <span class="tag">Capítulo · 02</span>
+          <h3>Diseño para <em>Redes Sociales</em></h3>
+          <p>Piezas digitales para campañas de marca, lanzamientos y contenido de feed con identidad sólida.</p>
+        </div>
+      </div>
+      <div class="bento">
+        <figure class="piece habitame-card">
+          <span class="cidx">S/01</span>
+          <div class="ph ph-contain"><img alt="Habítame.com · Real Estate" loading="lazy" src="assets/img-jpg-011.jpg"/></div>
+          <figcaption class="caption"><h4 class="ctitle">Habítame.com</h4><p class="cdesc">Set de piezas para redes · inmobiliario</p></figcaption>
+        </figure>
+        <figure class="piece s-5 land">
+          <span class="cidx">S/02</span>
+          <div class="ph"><img alt="Excelente Visión · Óptica" loading="lazy" src="assets/img-jpg-012.jpg"/></div>
+          <figcaption class="caption"><h4 class="ctitle">Excelente Visión · Óptica</h4><p class="cdesc">Campaña multipieza para feed y stories</p></figcaption>
+        </figure>
+        <figure class="piece s-4 sq">
+          <span class="cidx">S/03</span>
+          <div class="ph"><img alt="Campaña Rent Car / Turismo" loading="lazy" src="assets/img-jpg-013.jpg"/></div>
+          <figcaption class="caption"><h4 class="ctitle">Campaña Rent Car</h4><p class="cdesc">New Providence · Turismo &amp; viajes</p></figcaption>
+        </figure>
+        <figure class="piece s-4 port">
+          <span class="cidx">S/04</span>
+          <div class="ph"><img alt="Multi-Brand Social Media" loading="lazy" src="assets/img-jpg-014.jpg"/></div>
+          <figcaption class="caption"><h4 class="ctitle">Multi-Brand</h4><p class="cdesc">Compilado para diversas marcas</p></figcaption>
+        </figure>
+        <figure class="piece s-4 sq">
+          <span class="cidx">S/05</span>
+          <div class="ph"><img alt="Nail Studio · Nail Room" loading="lazy" src="assets/img-jpg-015.jpg"/></div>
+          <figcaption class="caption"><h4 class="ctitle">Nail Room Studio</h4><p class="cdesc">Beauty &amp; lifestyle · piezas editoriales</p></figcaption>
+        </figure>
+        <figure class="piece s-6 sq">
+          <span class="cidx">S/06</span>
+          <div class="ph"><img alt="Fitness Gym · Cacata Sports" loading="lazy" src="assets/img-jpg-016.jpg"/></div>
+          <figcaption class="caption"><h4 class="ctitle">Cacata Sports · <em>Fitness</em></h4><p class="cdesc">Campaña de motivación deportiva</p></figcaption>
+        </figure>
+        <figure class="piece s-6 sq">
+          <span class="cidx">S/07</span>
+          <div class="ph"><img alt="Berries by Marianne" loading="lazy" src="assets/img-jpg-017.jpg"/></div>
+          <figcaption class="caption"><h4 class="ctitle">Berries by Marianne</h4><p class="cdesc">Moodboard editorial para Instagram</p></figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <!-- ===== PUBLICITARIO ===== -->
+    <div class="cat-block" id="cat-publi">
+      <div class="cat-head reveal">
+        <span class="cat-chapter">03</span>
+        <div class="cat-meta">
+          <span class="tag">Capítulo · 03</span>
+          <h3>Diseño <em>Publicitario</em></h3>
+          <p>Banners, displays, stands y campañas BTL para marcas líderes del sector consumo masivo.</p>
+        </div>
+      </div>
+      <div class="bento">
+        <figure class="piece s-8 land">
+          <span class="cidx">P/01</span>
+          <div class="ph"><img alt="Johnnie Walker Black Label" loading="lazy" src="assets/img-jpg-018.jpg"/></div>
+          <figcaption class="caption"><h4 class="ctitle">Johnnie Walker · Black Label</h4><p class="cdesc">Banner publicitario premium</p></figcaption>
+        </figure>
+        <figure class="piece s-4 port">
+          <span class="cidx">P/02</span>
+          <div class="ph"><img alt="Baileys Strawberries & Cream" loading="lazy" src="assets/img-jpg-019.jpg"/></div>
+          <figcaption class="caption"><h4 class="ctitle">Baileys S&amp;C</h4><p class="cdesc">Banner para punto de venta</p></figcaption>
+        </figure>
+        <figure class="piece s-7 land">
+          <span class="cidx">P/03</span>
+          <div class="ph"><img alt="Buchanan's Horizontal" loading="lazy" src="assets/img-jpg-020.jpg"/></div>
+          <figcaption class="caption"><h4 class="ctitle">Buchanan's · Horizontal</h4><p class="cdesc">Banner publicitario horizontal</p></figcaption>
+        </figure>
+        <figure class="piece s-5 sq">
+          <span class="cidx">P/04</span>
+          <div class="ph"><img alt="Frontera Wine" loading="lazy" src="assets/img-jpg-021.jpg"/></div>
+          <figcaption class="caption"><h4 class="ctitle">Frontera Wine</h4><p class="cdesc">Pieza publicitaria promocional</p></figcaption>
+        </figure>
+        <figure class="piece s-4 sq">
+          <span class="cidx">P/05</span>
+          <div class="ph"><img alt="Baileys Minis Launch" loading="lazy" src="assets/img-jpg-022.jpg"/></div>
+          <figcaption class="caption"><h4 class="ctitle">Baileys Minis</h4><p class="cdesc">Lanzamiento · material POP</p></figcaption>
+        </figure>
+        <figure class="piece s-8 land">
+          <span class="cidx">P/06</span>
+          <div class="ph"><img alt="Buchanan's Two Souls" loading="lazy" src="assets/img-jpg-023.jpg"/></div>
+          <figcaption class="caption"><h4 class="ctitle">Buchanan's · <em>Two Souls</em></h4><p class="cdesc">Pieza publicitaria de campaña</p></figcaption>
+        </figure>
+        <figure class="piece s-7 land">
+          <span class="cidx">P/07</span>
+          <div class="ph"><img alt="Adocore" loading="lazy" src="assets/img-jpg-024.jpg"/></div>
+          <figcaption class="caption"><h4 class="ctitle">Adocore</h4><p class="cdesc">Aplicación de identidad en banner</p></figcaption>
+        </figure>
+        <figure class="piece s-5 port">
+          <span class="cidx">P/08</span>
+          <div class="ph"><img alt="Don Julio Tequila" loading="lazy" src="assets/img-jpg-025.jpg"/></div>
+          <figcaption class="caption"><h4 class="ctitle">Don Julio · Tequila</h4><p class="cdesc">Pieza promocional para activación</p></figcaption>
+        </figure>
+        <figure class="piece s-4 sq">
+          <span class="cidx">P/09</span>
+          <div class="ph"><img alt="Sol · ¡Hola Solar!" loading="lazy" src="assets/img-jpg-026.jpg"/></div>
+          <figcaption class="caption"><h4 class="ctitle">Sol · ¡Hola Solar!</h4><p class="cdesc">Ilustración publicitaria retro-pop</p></figcaption>
+        </figure>
+        <figure class="piece s-4 port">
+          <span class="cidx">P/10</span>
+          <div class="ph"><img alt="Smirnoff Ice Raspberry" loading="lazy" src="assets/img-jpg-027.jpg"/></div>
+          <figcaption class="caption"><h4 class="ctitle">Smirnoff Ice · Raspberry</h4><p class="cdesc">Display promocional · POS</p></figcaption>
+        </figure>
+        <figure class="piece s-4 sq">
+          <span class="cidx">P/11</span>
+          <div class="ph"><img alt="Buchanan's Hoy Elige Grandeza" loading="lazy" src="assets/img-jpg-028.jpg"/></div>
+          <figcaption class="caption"><h4 class="ctitle">Buchanan's · Grandeza</h4><p class="cdesc">Campaña whisky premium</p></figcaption>
+        </figure>
+        <figure class="piece s-4 port">
+          <span class="cidx">P/12</span>
+          <div class="ph"><img alt="Buchanan's Pineapple" loading="lazy" src="assets/img-jpg-029.jpg"/></div>
+          <figcaption class="caption"><h4 class="ctitle">Buchanan's · Pineapple</h4><p class="cdesc">Pieza publicitaria para activación</p></figcaption>
+        </figure>
+        <figure class="piece s-4 sq">
+          <span class="cidx">P/13</span>
+          <div class="ph"><img alt="Johnnie Walker Walking Blue" loading="lazy" src="assets/img-jpg-030.jpg"/></div>
+          <figcaption class="caption"><h4 class="ctitle">JW · <em>Walking Blue</em></h4><p class="cdesc">Whisky de lujo · pieza editorial</p></figcaption>
+        </figure>
+        <figure class="piece s-4 port">
+          <span class="cidx">P/14</span>
+          <div class="ph"><img alt="Black & White Whisky" loading="lazy" src="assets/img-jpg-031.jpg"/></div>
+          <figcaption class="caption"><h4 class="ctitle">Black &amp; White</h4><p class="cdesc">Anuncio de marca premium</p></figcaption>
+        </figure>
+        <figure class="piece s-4 port">
+          <span class="cidx">P/15</span>
+          <div class="ph"><img alt="Smirnoff Infusions Zero Sugar" loading="lazy" src="assets/img-jpg-032.jpg"/></div>
+          <figcaption class="caption"><h4 class="ctitle">Smirnoff Infusions</h4><p class="cdesc">Pieza premium con escenografía natural</p></figcaption>
+        </figure>
+        <figure class="piece s-4 port">
+          <span class="cidx">P/16</span>
+          <div class="ph"><img alt="Coronita Extra · La Más Fina" loading="lazy" src="assets/img-jpg-033.jpg"/></div>
+          <figcaption class="caption"><h4 class="ctitle">Coronita Extra</h4><p class="cdesc">Anuncio vertical · efecto splash</p></figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <!-- ===== 3D ===== -->
+    <div class="cat-block" id="cat-packaging">
+      <div class="cat-head reveal">
+        <span class="cat-chapter">04</span>
+        <div class="cat-meta">
+          <span class="tag">Capítulo · 04</span>
+          <h3>Diseños <em>3D</em></h3>
+          <p>Visualización y desarrollo de elementos tridimensionales: exhibidores, activaciones de marca, espacios promocionales y propuestas de alto impacto visual.</p>
+        </div>
+      </div>
+      <div class="bento">
+        <figure class="piece s-8 land">
+          <span class="cidx">3/01</span>
+          <div class="ph"><img alt="Whisky Trio Retail Display" loading="lazy" src="assets/img-jpg-034.jpg"/></div>
+          <figcaption class="caption"><h4 class="ctitle">Whisky Trio · <em>Retail</em></h4><p class="cdesc">Exhibidor premium multimarca</p></figcaption>
+        </figure>
+        <figure class="piece s-4 port">
+          <span class="cidx">3/02</span>
+          <div class="ph"><img alt="Secrets Red Blend Reserve" loading="lazy" src="assets/img-jpg-035.jpg"/></div>
+          <figcaption class="caption"><h4 class="ctitle">Secrets Red Blend</h4><p class="cdesc">Exhibidor premium iluminado</p></figcaption>
+        </figure>
+        <figure class="piece s-7 land">
+          <span class="cidx">3/03</span>
+          <div class="ph"><img alt="Black & White Mejor Juntos" loading="lazy" src="assets/img-jpg-036.jpg"/></div>
+          <figcaption class="caption"><h4 class="ctitle">Black &amp; White · Mejor Juntos</h4><p class="cdesc">Vehículo branded · activación</p></figcaption>
+        </figure>
+        <figure class="piece s-5 sq">
+          <span class="cidx">3/04</span>
+          <div class="ph"><img alt="Presidente Beer Display" loading="lazy" src="assets/img-jpg-037.jpg"/></div>
+          <figcaption class="caption"><h4 class="ctitle">Presidente · Display</h4><p class="cdesc">Exhibidor de góndola</p></figcaption>
+        </figure>
+        <figure class="piece s-4 sq">
+          <span class="cidx">3/05</span>
+          <div class="ph"><img alt="Buchanan's Wooden Case" loading="lazy" src="assets/img-jpg-038.jpg"/></div>
+          <figcaption class="caption"><h4 class="ctitle">Buchanan's · Wooden Case</h4><p class="cdesc">Exhibidor premium de madera</p></figcaption>
+        </figure>
+        <figure class="piece s-8 land">
+          <span class="cidx">3/06</span>
+          <div class="ph"><img alt="Johnnie Walker Keep Walking" loading="lazy" src="assets/img-jpg-039.jpg"/></div>
+          <figcaption class="caption"><h4 class="ctitle">JW · <em>Keep Walking</em></h4><p class="cdesc">Exhibidor iluminado retail premium</p></figcaption>
+        </figure>
+        <figure class="piece s-7 land">
+          <span class="cidx">3/07</span>
+          <div class="ph"><img alt="Royal Canin Holiday" loading="lazy" src="assets/img-jpg-040.jpg"/></div>
+          <figcaption class="caption"><h4 class="ctitle">Royal Canin · Holiday</h4><p class="cdesc">Display promocional estacional</p></figcaption>
+        </figure>
+        <figure class="piece s-5 sq">
+          <span class="cidx">3/08</span>
+          <div class="ph"><img alt="Frontera Retail Wine Display" loading="lazy" src="assets/img-jpg-041.jpg"/></div>
+          <figcaption class="caption"><h4 class="ctitle">Frontera · Wine Display</h4><p class="cdesc">Exhibidor POP de alto impacto</p></figcaption>
+        </figure>
+        <figure class="piece s-4 sq">
+          <span class="cidx">3/09</span>
+          <div class="ph"><img alt="World Class 2024 Trophy Concept" loading="lazy" src="assets/img-jpg-042.jpg"/></div>
+          <figcaption class="caption"><h4 class="ctitle">World Class · Trophy</h4><p class="cdesc">Concept de trofeo premium</p></figcaption>
+        </figure>
+        <figure class="piece s-4 sq">
+          <span class="cidx">3/10</span>
+          <div class="ph"><img alt="Mesa de Dominó Promocional" loading="lazy" src="assets/img-jpg-043.jpg"/></div>
+          <figcaption class="caption"><h4 class="ctitle">Mesa Dominó</h4><p class="cdesc">Pieza promocional corporativa</p></figcaption>
+        </figure>
+        <figure class="piece s-4 sq">
+          <span class="cidx">3/11</span>
+          <div class="ph"><img alt="Food Truck Branding" loading="lazy" src="assets/img-jpg-044.jpg"/></div>
+          <figcaption class="caption"><h4 class="ctitle">Food Truck</h4><p class="cdesc">Branding para evento gastronómico</p></figcaption>
+        </figure>
+        <figure class="piece s-4 sq">
+          <span class="cidx">3/12</span>
+          <div class="ph"><img alt="Corona Brand Experience Arch" loading="lazy" src="assets/img-jpg-045.jpg"/></div>
+          <figcaption class="caption"><h4 class="ctitle">Corona · Experience Arch</h4><p class="cdesc">Instalación inmersiva de marca</p></figcaption>
+        </figure>
+        <figure class="piece s-4 sq">
+          <span class="cidx">3/13</span>
+          <div class="ph"><img alt="Corona Sunset Bar Experience" loading="lazy" src="assets/img-jpg-046.jpg"/></div>
+          <figcaption class="caption"><h4 class="ctitle">Corona · Sunset Bar</h4><p class="cdesc">Activación premium de marca</p></figcaption>
+        </figure>
+        <figure class="piece s-4 sq">
+          <span class="cidx">3/14</span>
+          <div class="ph"><img alt="PedidosYa Brand Activation" loading="lazy" src="assets/img-png-003.jpg"/></div>
+          <figcaption class="caption"><h4 class="ctitle">PedidosYa</h4><p class="cdesc">Aplicación en señalética iluminada</p></figcaption>
+        </figure>
+        <figure class="piece s-12 wide">
+          <span class="cidx">3/15</span>
+          <div class="ph"><img alt="Stand Corporativo Scotiabank" loading="lazy" src="assets/img-png-004.png"/></div>
+          <figcaption class="caption"><h4 class="ctitle">Scotiabank · <em>Stand Corporativo</em></h4><p class="cdesc">Visualización 3D de stand interactivo con identidad de marca</p></figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <!-- ===== PACKAGING ===== -->
+    <div class="cat-block" id="cat-promocionales">
+      <div class="cat-head reveal">
+        <span class="cat-chapter">05</span>
+        <div class="cat-meta">
+          <span class="tag">Capítulo · 05</span>
+          <h3>Packaging y <em>Promocionales</em></h3>
+          <p>Empaques, etiquetas y artículos promocionales de marca: piezas tangibles que conectan el producto con la experiencia del consumidor.</p>
+        </div>
+      </div>
+      <div class="bento">
+        <figure class="piece s-7 land">
+          <span class="cidx">K/01</span>
+          <div class="ph"><img alt="Tarjeta Corporativa" loading="lazy" src="assets/img-jpg-047.jpg"/></div>
+          <figcaption class="caption"><h4 class="ctitle">Tarjeta Corporativa</h4><p class="cdesc">Tarjeta de presentación con patrón</p></figcaption>
+        </figure>
+        <figure class="piece s-5 land">
+          <span class="cidx">K/02</span>
+          <div class="ph"><img alt="Buchanan's World Class Cocktails" loading="lazy" src="assets/img-jpg-048.jpg"/></div>
+          <figcaption class="caption"><h4 class="ctitle">Buchanan's · <em>World Class</em></h4><p class="cdesc">Packaging promocional plegable</p></figcaption>
+        </figure>
+        <figure class="piece s-4 sq">
+          <span class="cidx">K/03</span>
+          <div class="ph"><img alt="Miel Santa Rosa" loading="lazy" src="assets/img-jpg-049.jpg"/></div>
+          <figcaption class="caption"><h4 class="ctitle">Miel Santa Rosa</h4><p class="cdesc">Etiqueta de miel artesanal</p></figcaption>
+        </figure>
+        <figure class="piece s-4 port">
+          <span class="cidx">K/04</span>
+          <div class="ph"><img alt="Bolsa Old Parr" loading="lazy" src="assets/img-png-005.jpg"/></div>
+          <figcaption class="caption"><h4 class="ctitle">Bolsa Old Parr</h4><p class="cdesc">Diseño de bolsa premium</p></figcaption>
+        </figure>
+        <figure class="piece s-4 sq">
+          <span class="cidx">K/05</span>
+          <div class="ph"><img alt="Las Terrenas Cups" loading="lazy" src="assets/img-jpg-050.jpg"/></div>
+          <figcaption class="caption"><h4 class="ctitle">Las Terrenas Cups</h4><p class="cdesc">Diseño de vasos branded</p></figcaption>
+        </figure>
+        <figure class="piece s-8 land">
+          <span class="cidx">K/06</span>
+          <div class="ph"><img alt="VAT 69 · Nuevo Precio" loading="lazy" src="assets/img-jpg-051.jpg"/></div>
+          <figcaption class="caption"><h4 class="ctitle">VAT 69 · Nuevo Precio</h4><p class="cdesc">Promocional de precio para retail</p></figcaption>
+        </figure>
+        <figure class="piece s-4 sq">
+          <span class="cidx">K/07</span>
+          <div class="ph"><img alt="Abanico Tanqueray Sevilla" loading="lazy" src="assets/img-png-006.jpg"/></div>
+          <figcaption class="caption"><h4 class="ctitle">Tanqueray · Sevilla</h4><p class="cdesc">Abanico promocional de marca</p></figcaption>
+        </figure>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ============================================================
+     MOTION & VIDEO — cinematographic posters
+============================================================ -->
+<section id="motion">
+  <div class="wrap">
+    <div class="sec-header reveal">
+      <div class="left">
+        <span class="label">§ 05</span>
+        <span class="sec-num">Capítulo Cinco</span>
+      </div>
+      <h2>Motion &amp; <em>Video</em><br/>en movimiento.</h2>
+    </div>
+    <div class="motion-strip">
+      <article class="poster p-8 p-cinema" data-video-index="0">
+        <div class="pmedia">
+          <video class="motion-video" src="assets/video-mp4-001.mp4" poster="assets/img-jpg-052.jpg" muted loop playsinline preload="metadata" aria-label="Social Campaign Edit — preview"></video>
+          <span class="pnum">01</span>
+          <div class="play-mark"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></div>
+          <div class="pname">
+            <span class="t">Social Campaign <em>Edit</em></span>
+            <span class="c">Video Edition · Social Media</span>
+          </div>
+        </div>
+      </article>
+      <article class="poster p-4 p-portrait" data-video-index="1">
+        <div class="pmedia">
+          <video class="motion-video" src="assets/video-mp4-002.mp4" poster="assets/img-jpg-053.jpg" muted loop playsinline preload="metadata" aria-label="Promo Cinemática — preview"></video>
+          <span class="pnum">02</span>
+          <div class="play-mark"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></div>
+          <div class="pname">
+            <span class="t">Promo <em>Cinemática</em></span>
+            <span class="c">Promo · Storytelling</span>
+          </div>
+        </div>
+      </article>
+      <article class="poster p-4 p-portrait" data-video-index="2">
+        <div class="pmedia">
+          <video class="motion-video" src="assets/video-mp4-003.mp4" poster="assets/img-jpg-054.jpg" muted loop playsinline preload="metadata" aria-label="Visual Loop — preview"></video>
+          <span class="pnum">03</span>
+          <div class="play-mark"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></div>
+          <div class="pname">
+            <span class="t">Visual <em>Loop</em></span>
+            <span class="c">Loop Animation · Content</span>
+          </div>
+        </div>
+      </article>
+      <article class="poster p-8 p-cinema" data-video-index="3">
+        <div class="pmedia">
+          <video class="motion-video" src="assets/video-mp4-004.mp4" poster="assets/img-jpg-055.jpg" muted loop playsinline preload="metadata" aria-label="Cinematic Brand Story — preview"></video>
+          <span class="pnum">04</span>
+          <div class="play-mark"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></div>
+          <div class="pname">
+            <span class="t">Cinematic <em>Brand Story</em></span>
+            <span class="c">Cinematic Edit · Storytelling</span>
+          </div>
+        </div>
+      </article>
+      <article class="poster p-7 p-landscape" data-video-index="4">
+        <div class="pmedia">
+          <video class="motion-video" src="assets/video-mp4-005.mp4" poster="assets/img-jpg-056.jpg" muted loop playsinline preload="metadata" aria-label="Dynamic Reel — preview"></video>
+          <span class="pnum">05</span>
+          <div class="play-mark"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></div>
+          <div class="pname">
+            <span class="t">Dynamic <em>Reel</em></span>
+            <span class="c">Motion Reel · Visual Storytelling</span>
+          </div>
+        </div>
+      </article>
+      <article class="poster p-5 p-landscape" data-video-index="5">
+        <div class="pmedia">
+          <video class="motion-video" src="assets/video-mp4-006.mp4" poster="assets/img-jpg-057.jpg" muted loop playsinline preload="metadata" aria-label="Creative Showcase — preview"></video>
+          <span class="pnum">06</span>
+          <div class="play-mark"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></div>
+          <div class="pname">
+            <span class="t">Creative <em>Showcase</em></span>
+            <span class="c">Creative Direction · Visual Content</span>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     PHILOSOPHY — asymmetric pillars
+============================================================ -->
+<section id="philosophy">
+  <div class="wrap">
+    <div class="sec-header reveal">
+      <div class="left">
+        <span class="label">§ 06</span>
+        <span class="sec-num">Capítulo Seis</span>
+      </div>
+      <h2>Mis tres <em>pilares</em><br/>creativos.</h2>
+    </div>
+    <div class="philo-grid">
+      <div class="pillar big reveal">
+        <span class="pnum">01</span>
+        <h3>Impacto <em>Visual</em></h3>
+        <p>Cada diseño debe generar una reacción inmediata y positiva. La primera impresión lo es todo en la comunicación visual moderna — donde la mirada decide en milésimas si quedarse o continuar.</p>
+      </div>
+      <div class="pillar med reveal">
+        <span class="pnum">02</span>
+        <h3>Conexión <em>Estratégica</em></h3>
+        <p>Cada elemento debe reforzar el mensaje de marca y guiar al usuario hacia la acción deseada, más allá de la estética.</p>
+      </div>
+      <div class="pillar sml reveal">
+        <span class="pnum">03</span>
+        <h3>Coherencia Total</h3>
+        <p>Desde redes sociales hasta materiales corporativos, una identidad visual unificada que construye confianza y reconocimiento.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     TOOLS
+============================================================ -->
+<section id="tools">
+  <div class="wrap">
+    <div class="sec-header reveal">
+      <div class="left">
+        <span class="label">§ 07</span>
+        <span class="sec-num">Capítulo Siete</span>
+      </div>
+      <h2>Herramientas que <em>domino</em><br/>en mi proceso diario.</h2>
+    </div>
+    <div class="tools-list">
+      <div class="tool-row reveal"><span class="ix">/01</span><span class="tn">Adobe Photoshop</span><span class="tc">Edición · Composición</span><span class="tp">90%</span></div>
+      <div class="tool-row reveal"><span class="ix">/02</span><span class="tn">Adobe Lightroom</span><span class="tc">Color · Revelado</span><span class="tp">86%</span></div>
+      <div class="tool-row reveal"><span class="ix">/03</span><span class="tn">Adobe Illustrator</span><span class="tc">Vector · Identidad</span><span class="tp">80%</span></div>
+      <div class="tool-row reveal"><span class="ix">/04</span><span class="tn">Adobe Premiere</span><span class="tc">Video · Edición</span><span class="tp">80%</span></div>
+      <div class="tool-row reveal"><span class="ix">/05</span><span class="tn">Vegas Pro</span><span class="tc">Postproducción</span><span class="tp">76%</span></div>
+      <div class="tool-row reveal"><span class="ix">/06</span><span class="tn">Blender 3D</span><span class="tc">Modelado · Render</span><span class="tp">70%</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     CONTACT — editorial closing
+============================================================ -->
+<section id="contact">
+  <div class="wrap">
+    <div class="closing">
+      <div class="closing-eyebrow">
+        <span>§ 08 · Contacto</span>
+        <span>Fin del volumen</span>
+      </div>
+      <h2 class="closing-title">¿Tienes un<br/>proyecto? <em>Hablemos.</em></h2>
+      <div class="closing-grid">
+        <p class="lead">Estoy disponible para proyectos freelance, colaboraciones creativas y posiciones full-time. <em>Me encantará escuchar tu idea</em> y encontrar la mejor forma de llevarla a un sistema visual sólido.</p>
+        <div class="contact-rows">
+          <a class="ctrow" href="tel:8495801953">
+            <span class="clbl">Teléfono</span>
+            <span class="cval">+1 849 580 1953</span>
+            <span class="carr">→</span>
+          </a>
+          <a class="ctrow" href="https://wa.me/18495801953" target="_blank">
+            <span class="clbl">WhatsApp</span>
+            <span class="cval">Mensaje directo</span>
+            <span class="carr">→</span>
+          </a>
+          <a class="ctrow" href="https://mail.google.com/mail/?view=cm&to=alexfolivo1@gmail.com" target="_blank">
+            <span class="clbl">Email</span>
+            <span class="cval">alexfolivo1@gmail.com</span>
+            <span class="carr">→</span>
+          </a>
+          <div class="ctrow" style="cursor:default;">
+            <span class="clbl">Ubicación</span>
+            <span class="cval">República Dominicana</span>
+            <span class="carr">·</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     FOOTER
+============================================================ -->
+<footer>
+  <div class="wrap">
+    <div class="foot-inner">
+      <span class="fl">Alex Fabian — <em style="font-family:'Instrument Serif',serif;font-style:italic;font-weight:400;color:var(--gold);">Studio</em></span>
+      <span class="fc">Vol. 01 · MMXXV · Portafolio Editorial</span>
+      <span class="fr">© 2025 · Todos los derechos reservados</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ============================================================
+     IMAGE LIGHTBOX
+============================================================ -->
+<div id="lightbox-overlay">
+  <button id="lightbox-close" aria-label="Cerrar">✕</button>
+  <button id="lightbox-prev" aria-label="Anterior">←</button>
+  <img id="lightbox-img" src="" alt="Imagen ampliada"/>
+  <button id="lightbox-next" aria-label="Siguiente">→</button>
+</div>
+
+<!-- ============================================================
+     SCRIPTS
+============================================================ -->
+<script>
+/* ---------- Sticky nav state ---------- */
+(function(){
+  const nav = document.getElementById('masthead');
+  if(!nav) return;
+  const onScroll = () => {
+    if(window.scrollY > 30) nav.classList.add('scrolled');
+    else nav.classList.remove('scrolled');
+  };
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+})();
+
+/* ---------- Scroll reveal ---------- */
+(function(){
+  const els = document.querySelectorAll('.reveal');
+  if(!('IntersectionObserver' in window)){
+    els.forEach(el => el.classList.add('visible'));
+    return;
+  }
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e => {
+      if(e.isIntersecting){
+        e.target.classList.add('visible');
+        io.unobserve(e.target);
+      }
+    });
+  }, {threshold:0.12, rootMargin:'0px 0px -40px 0px'});
+  els.forEach(el => io.observe(el));
+})();
+
+/* ---------- Image lightbox ---------- */
+(function(){
+  const galleryItems = Array.from(document.querySelectorAll('.piece'));
+  const galleryImages = galleryItems.map(it => it.querySelector('img')).filter(Boolean);
+  const overlay   = document.getElementById('lightbox-overlay');
+  const lightImg  = document.getElementById('lightbox-img');
+  const closeBtn  = document.getElementById('lightbox-close');
+  const prevBtn   = document.getElementById('lightbox-prev');
+  const nextBtn   = document.getElementById('lightbox-next');
+  if(!galleryItems.length || !galleryImages.length || !overlay) return;
+
+  const list = galleryImages.map(img => ({src: img.getAttribute('src'), alt: img.getAttribute('alt') || 'Imagen ampliada'}));
+  let idx = 0;
+
+  function open(i){
+    idx = i;
+    lightImg.src = list[idx].src;
+    lightImg.alt = list[idx].alt;
+    overlay.classList.add('active');
+    document.body.classList.add('lightbox-open');
+  }
+  function close(){
+    overlay.classList.remove('active');
+    document.body.classList.remove('lightbox-open');
+    setTimeout(()=>{ if(!overlay.classList.contains('active')) lightImg.src=''; }, 320);
+  }
+  function nav(d){
+    idx = (idx + d + list.length) % list.length;
+    open(idx);
+  }
+
+  galleryItems.forEach((it, i) => {
+    it.style.cursor = 'pointer';
+    it.addEventListener('click', () => open(i));
+  });
+  closeBtn.addEventListener('click', close);
+  overlay.addEventListener('click', (e) => { if(e.target === overlay) close(); });
+  prevBtn.addEventListener('click', () => nav(-1));
+  nextBtn.addEventListener('click', () => nav(1));
+  document.addEventListener('keydown', (e) => {
+    if(!overlay.classList.contains('active')) return;
+    if(e.key === 'Escape') close();
+    else if(e.key === 'ArrowLeft') nav(-1);
+    else if(e.key === 'ArrowRight') nav(1);
+  });
+})();
+
+/* ---------- Motion + Video Lightbox ---------- */
+(function(){
+  const cards = Array.from(document.querySelectorAll('.poster'));
+  if(!cards.length) return;
+
+  const projectsMeta = [
+    {title:'Social Campaign Edit', cat:'Video Edition · Social Media'},
+    {title:'Promo Cinemática',     cat:'Promo Video · Storytelling'},
+    {title:'Visual Loop',          cat:'Loop Animation · Content'},
+    {title:'Cinematic Brand Story',cat:'Cinematic Edit · Brand Storytelling'},
+    {title:'Dynamic Reel',         cat:'Motion Reel · Visual Storytelling'},
+    {title:'Creative Showcase',    cat:'Creative Direction · Visual Content'}
+  ];
+
+  /* Autoplay on viewport */
+  const io = ('IntersectionObserver' in window) ? new IntersectionObserver((entries)=>{
+    entries.forEach(entry => {
+      const v = entry.target.querySelector('video.motion-video');
+      if(!v) return;
+      if(entry.isIntersecting) v.play().catch(()=>{});
+      else v.pause();
+    });
+  }, {threshold:0.35}) : null;
+
+  cards.forEach(card => {
+    const v = card.querySelector('video.motion-video');
+    if(v){
+      v.muted = true;
+      v.setAttribute('muted','');
+      v.playsInline = true;
+      card.addEventListener('mouseenter', () => v.play().catch(()=>{}));
+    }
+    if(io && v) io.observe(card);
+  });
+
+  /* Build video lightbox */
+  const overlay = document.createElement('div');
+  overlay.id = 'video-lightbox';
+  overlay.innerHTML =
+      '<div id="video-lightbox-inner">'
+    + '  <button id="video-lightbox-close" aria-label="Cerrar">✕</button>'
+    + '  <video id="video-lightbox-video" controls playsinline></video>'
+    + '  <div id="video-lightbox-caption">'
+    + '    <h4 class="vl-title"></h4>'
+    + '    <p class="vl-cat"></p>'
+    + '  </div>'
+    + '</div>'
+    + '<button id="video-lightbox-prev" aria-label="Anterior">←</button>'
+    + '<button id="video-lightbox-next" aria-label="Siguiente">→</button>';
+  document.body.appendChild(overlay);
+
+  const vlVideo = overlay.querySelector('#video-lightbox-video');
+  const vlTitle = overlay.querySelector('.vl-title');
+  const vlCat   = overlay.querySelector('.vl-cat');
+  const vlClose = overlay.querySelector('#video-lightbox-close');
+  const vlPrev  = overlay.querySelector('#video-lightbox-prev');
+  const vlNext  = overlay.querySelector('#video-lightbox-next');
+
+  let currentIdx = 0;
+
+  function openVideo(i){
+    currentIdx = i;
+    const srcVid = cards[i].querySelector('video.motion-video');
+    vlVideo.src = srcVid.getAttribute('src');
+    vlVideo.poster = srcVid.getAttribute('poster') || '';
+    const meta = projectsMeta[i] || {};
+    vlTitle.textContent = meta.title || '';
+    vlCat.textContent   = meta.cat   || '';
+    overlay.classList.add('active');
+    document.body.classList.add('lightbox-open');
+    vlVideo.muted = false;
+    const p = vlVideo.play();
+    if(p && p.catch) p.catch(()=>{});
+  }
+  function closeVideo(){
+    overlay.classList.remove('active');
+    document.body.classList.remove('lightbox-open');
+    vlVideo.pause();
+    setTimeout(()=>{
+      if(!overlay.classList.contains('active')){ vlVideo.removeAttribute('src'); vlVideo.load(); }
+    }, 360);
+  }
+  function navV(d){
+    currentIdx = (currentIdx + d + cards.length) % cards.length;
+    openVideo(currentIdx);
+  }
+
+  cards.forEach((card, i) => {
+    card.addEventListener('click', (ev) => {
+      ev.preventDefault();
+      openVideo(i);
+    });
+  });
+  vlClose.addEventListener('click', closeVideo);
+  vlPrev.addEventListener('click', () => navV(-1));
+  vlNext.addEventListener('click', () => navV(1));
+  overlay.addEventListener('click', (ev) => { if(ev.target === overlay) closeVideo(); });
+  document.addEventListener('keydown', (ev) => {
+    if(!overlay.classList.contains('active')) return;
+    if(ev.key === 'Escape') closeVideo();
+    else if(ev.key === 'ArrowLeft') navV(-1);
+    else if(ev.key === 'ArrowRight') navV(1);
+  });
+})();
+
+/* ============================================================
+   MOTION GRID — Orientation auto-detection (v2)
+   Reads each <video class="motion-video"> natural dimensions
+   after loadedmetadata, then writes data-orient on the parent
+   .poster so the CSS aspect-ratio + column-span rules kick in.
+   Categories:
+     ratio >= 1.85  → cinema   (21:9 ultra-wide)
+     ratio >= 1.30  → landscape (16:9 / 4:3)
+     ratio <= 0.85  → portrait  (9:16)
+     else           → square
+   ============================================================ */
+(function(){
+  function classify(w, h){
+    if(!w || !h) return 'landscape';
+    var r = w / h;
+    if(r >= 1.85) return 'cinema';
+    if(r >= 1.30) return 'landscape';
+    if(r <= 0.85) return 'portrait';
+    return 'square';
+  }
+  function applyOrient(video){
+    var poster = video.closest('.poster');
+    if(!poster) return;
+    var w = video.videoWidth, h = video.videoHeight;
+    var orient = classify(w, h);
+    poster.setAttribute('data-orient', orient);
+    /* expose the precise ratio for any custom layouts */
+    if(w && h){
+      poster.style.setProperty('--media-ratio', (w/h).toFixed(4));
+    }
+  }
+  function bindVideo(video){
+    if(video.readyState >= 1 && video.videoWidth){
+      applyOrient(video);
+    } else {
+      video.addEventListener('loadedmetadata', function(){ applyOrient(video); }, { once:true });
+      /* Safety net: if metadata never fires (autoplay blocked etc.) */
+      setTimeout(function(){
+        if(!video.closest('.poster').hasAttribute('data-orient')){
+          applyOrient(video);
+        }
+      }, 2500);
+    }
+  }
+  function init(){
+    var videos = document.querySelectorAll('.motion-strip .poster video');
+    videos.forEach(bindVideo);
+  }
+  if(document.readyState === 'loading'){
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+})();
+</script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js/v833ccba57c9e4d2798f2e76cebdd09a11778172276447" integrity="sha512-57MDmcccJXYtNnH+ZiBwzC4jb2rvgVCEokYN+L/nLlmO8rfYT/gIpW2A569iJ/3b+0UEasghjuZH/ma3wIs/EQ==" data-cf-beacon='{"version":"2024.11.0","token":"4edd5f8ec12a48cfa682ab8261b80a79","server_timing":{"name":{"cfCacheStatus":true,"cfEdge":true,"cfExtPri":true,"cfL4":true,"cfOrigin":true,"cfSpeedBrain":true},"location_startswith":null}}' crossorigin="anonymous"></script>
+</body>
+</html>
